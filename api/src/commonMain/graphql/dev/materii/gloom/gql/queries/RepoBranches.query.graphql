@@ -1,0 +1,13 @@
+query RepoBranchesQuery($owner: String!, $name: String!, $after: String) {
+    repository(owner: $owner, name: $name) {
+        refs(refPrefix: "refs/heads/", first: 100, after: $after) {
+            nodes {
+                name
+            }
+            pageInfo {
+                endCursor
+                hasNextPage
+            }
+        }
+    }
+}

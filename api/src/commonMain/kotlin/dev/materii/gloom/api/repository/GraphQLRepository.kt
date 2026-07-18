@@ -71,7 +71,7 @@ class GraphQLRepository(
 
     suspend fun getFeed(cursor: String? = null) = service.getFeed(cursor)
 
-    suspend fun getTrending(period: TrendingPeriod = TrendingPeriod.DAILY) = service.getTrending(period).transform {
+    suspend fun getTrending(period: TrendingPeriod = TrendingPeriod.DAILY) = service.getTrending(period).transform { it ->
         it.trendingRepositories?.filterNotNull()?.map { it.trendingRepository } ?: emptyList()
     }
 
@@ -113,6 +113,11 @@ class GraphQLRepository(
     suspend fun getRepoDefaults(owner: String, name: String) =
         service.getDefaultBranch(owner, name).transform {
             it.repository
+        }
+
+    suspend fun getRepoBranches(owner: String, name: String, after: String? = null) =
+        service.getRepoBranches(owner, name, after).transform { it ->
+            it.repository?.refs?.nodes?.filterNotNull()?.map { it.name } ?: emptyList()
         }
 
     suspend fun getRepoIssues(
@@ -160,6 +165,11 @@ class GraphQLRepository(
         branch: String,
         after: String? = null
     ) = service.getRepoCommits(id, branch, after)
+
+    suspend fun getRepoLatestCommit(owner: String, name: String, branch: String) =
+        service.getRepoLatestCommit(owner, name, branch).transform { data ->
+            data.repository?.`object`?.onCommit?.commitDetails
+        }
 
     suspend fun react(id: String, reaction: ReactionContent) = service.react(id, reaction)
 

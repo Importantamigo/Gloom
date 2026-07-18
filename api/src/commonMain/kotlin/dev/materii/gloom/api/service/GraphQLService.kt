@@ -232,6 +232,13 @@ class GraphQLService(
             .response()
     }
 
+    suspend fun getRepoBranches(owner: String, name: String, after: String? = null) =
+        withContext(Dispatchers.IO) {
+            client.query(RepoBranchesQuery(owner, name, after.toOptional()))
+                .addToken()
+                .response()
+        }
+
     suspend fun getRepoIssues(
         owner: String,
         name: String,
@@ -313,6 +320,13 @@ class GraphQLService(
             .addToken()
             .response()
     }
+
+    suspend fun getRepoLatestCommit(owner: String, name: String, branch: String) =
+        withContext(Dispatchers.IO) {
+            client.query(RepoLatestCommitQuery(owner, name, branch))
+                .addToken()
+                .response()
+        }
 
     suspend fun react(id: String, reaction: ReactionContent) = withContext(Dispatchers.IO) {
         client.mutation(ReactMutation(id, reaction))

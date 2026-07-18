@@ -1,0 +1,9 @@
+query RepoLatestCommitQuery($owner: String!, $name: String!, $branch: String!) {
+    repository(owner: $owner, name: $name) {
+        object(expression: $branch) {
+            ... on Commit {
+                ...CommitDetails
+            }
+        }
+    }
+}

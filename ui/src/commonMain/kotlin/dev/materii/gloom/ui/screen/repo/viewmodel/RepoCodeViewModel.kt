@@ -13,17 +13,19 @@ class RepoCodeViewModel(
     private val gql: GraphQLRepository,
     private val owner: String,
     private val name: String
-): ScreenModel {
+) : ScreenModel {
 
     sealed interface UiState {
         data class Loaded(
             val id: String,
             val defaultBranch: String,
-            val latestCommit: CommitDetails?
-        ): UiState
+            val selectedBranch: String,
+            val branches: List<String>,
+            val latestCommit: CommitDetails? = null
+        ) : UiState
 
-        object Loading: UiState
-        object Error: UiState
+        object Loading : UiState
+        object Error : UiState
     }
 
     private val _uiState = MutableStateFlow<UiState>(UiState.Loading)
@@ -36,14 +38,27 @@ class RepoCodeViewModel(
     fun load() {
         screenModelScope.launch {
             _uiState.emit(UiState.Loading)
-            val repoDefaultsRes = gql.getRepoDefaults(owner, name)
 
-            if (repoDefaultsRes is GraphQLResponse.Success) {
+            val defaultsRes = gql.getRepoDefaults(owner, name)
+            val branchesRes = gql.getRepoBranches(owner, name)
+
+            if (defaultsRes is GraphQLResponse.Success && defaultsRes.data != null) {
+                val defaultBranch = defaultsRes.data!!.defaultBranchRef!!.name
+                val branches = if (branchesRes is GraphQLResponse.Success) {
+                    branchesRes.data
+                } else {
+                    listOf(defaultBranch)
+                }
+                val commitRes = gql.getRepoLatestCommit(owner, name, defaultBranch)
+                val latestCommit = if (commitRes is GraphQLResponse.Success) commitRes.data else null
+
                 _uiState.emit(
                     UiState.Loaded(
-                        id = repoDefaultsRes.data!!.id,
-                        defaultBranch = repoDefaultsRes.data!!.defaultBranchRef!!.name,
-                        latestCommit = null
+                        id = defaultsRes.data!!.id,
+                        defaultBranch = defaultBranch,
+                        selectedBranch = defaultBranch,
+                        branches = branches,
+                        latestCommit = latestCommit
                     )
                 )
             } else {
@@ -52,4 +67,14 @@ class RepoCodeViewModel(
         }
     }
 
+    fun selectBranch(branch: String) {
+        val current = _uiState.value as? UiState.Loaded ?: return
+        _uiState.value = current.copy(selectedBranch = branch, latestCommit = null)
+        screenModelScope.launch {
+            val commitRes = gql.getRepoLatestCommit(owner, name, branch)
+            val latestCommit = if (commitRes is GraphQLResponse.Success) commitRes.data else null
+            val updated = _uiState.value as? UiState.Loaded ?: return@launch
+            _uiState.value = updated.copy(latestCommit = latestCommit)
+        }
+    }
 }

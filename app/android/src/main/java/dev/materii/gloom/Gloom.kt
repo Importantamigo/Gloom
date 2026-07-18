@@ -6,6 +6,8 @@ import dev.materii.gloom.di.module.*
 import dev.materii.gloom.di.repositoryModule
 import dev.materii.gloom.di.serviceModule
 import dev.materii.gloom.ui.activity.viewmodel.OAuthViewModel
+import dev.materii.gloom.util.BuildType
+import dev.materii.gloom.util.VersionCode
 import dev.materii.gloom.util.VersionName
 import org.koin.android.ext.koin.androidContext
 import org.koin.core.context.startKoin
@@ -17,6 +19,8 @@ class Gloom: Application() {
     override fun onCreate() {
         super.onCreate()
         VersionName = BuildConfig.VERSION_NAME
+        VersionCode = BuildConfig.VERSION_CODE
+        BuildType = BuildConfig.BUILD_TYPE
 
         startKoin {
             androidContext(this@Gloom)

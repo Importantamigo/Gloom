@@ -70,7 +70,7 @@ fun Label(
                 modifier = Modifier.size(12.dp)
             )
         }
-        text?.let {
+        text.let {
             Text(
                 text = text,
                 style = MaterialTheme.typography.labelSmall,

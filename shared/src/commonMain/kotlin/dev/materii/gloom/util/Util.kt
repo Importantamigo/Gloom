@@ -12,3 +12,5 @@ val IsDeveloper = dev.materii.gloom.util.isDebug || File(dev.materii.gloom.util.
 
 // Gets overwritten in the platform specific entry point
 var VersionName = "UNKNOWN"
+var VersionCode = 0
+var BuildType = "UNKNOWN"
