@@ -45,7 +45,11 @@ fun App(
         Theme.DARK   -> true
     }
 
-    GloomTheme(isDark, prefs.monet) {
+    GloomTheme(
+        darkTheme = isDark,
+        dynamicColor = prefs.monet,
+        pitchBlack = prefs.pitchBlack,
+    ) {
         AlertHost { alertController ->
             Navigator(
                 screens = screens,

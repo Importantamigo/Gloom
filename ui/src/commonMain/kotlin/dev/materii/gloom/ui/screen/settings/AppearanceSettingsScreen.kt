@@ -1,5 +1,6 @@
 package dev.materii.gloom.ui.screen.settings
 
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
@@ -68,6 +69,20 @@ class AppearanceSettingsScreen: Screen {
                             }
                         }
                     )
+
+                    val isDark = when (viewModel.prefs.theme) {
+                        Theme.SYSTEM -> isSystemInDarkTheme()
+                        Theme.LIGHT -> false
+                        Theme.DARK -> true
+                    }
+                    if (isDark) {
+                        SettingsSwitch(
+                            label = stringResource(Res.strings.appearance_pitch_black),
+                            secondaryLabel = stringResource(Res.strings.appearance_pitch_black_description),
+                            pref = viewModel.prefs.pitchBlack,
+                            onPrefChange = { viewModel.prefs.pitchBlack = it }
+                        )
+                    }
                 }
 
                 SettingsHeader(stringResource(Res.strings.appearance_av_shape))

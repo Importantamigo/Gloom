@@ -36,7 +36,7 @@ class OAuthActivity: ComponentActivity() {
                 Theme.DARK   -> true
             }
 
-            GloomTheme(isDark, prefs.monet) {
+            GloomTheme(isDark, prefs.monet, prefs.pitchBlack) {
                 CompositionLocalProvider(LocalLinkHandler provides linkHandler) {
                     LandingScreen().Content()
                 }

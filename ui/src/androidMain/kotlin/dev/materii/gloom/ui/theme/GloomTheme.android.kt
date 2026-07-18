@@ -6,10 +6,14 @@ import androidx.compose.ui.platform.LocalContext
 import dev.materii.gloom.util.supportsMonet
 
 @Composable
-actual fun getColorSchemes(darkTheme: Boolean, dynamicColor: Boolean): Pair<ColorScheme, GloomColorScheme> {
+actual fun getColorSchemes(
+    darkTheme: Boolean,
+    dynamicColor: Boolean,
+    pitchBlack: Boolean
+): Pair<ColorScheme, GloomColorScheme> {
     // We don't technically need to check for dynamic theming support
-    // here because its locked behind a setting that itself is SDK restricted
-    // but its good to be cautious anyways.
+    // here because it's locked behind a setting that itself is SDK restricted
+    // but it's good to be cautious anyway.
     return when {
         dynamicColor && darkTheme && supportsMonet  -> dynamicDarkColorScheme(LocalContext.current) to darkGloomColorScheme()
         dynamicColor && !darkTheme && supportsMonet -> dynamicLightColorScheme(LocalContext.current) to lightGloomColorScheme()

@@ -15,6 +15,7 @@ class PreferenceManager(provider: SettingsProvider):
 
     var theme by enumPreference("theme", Theme.SYSTEM)
     var monet by booleanPreference("monet", dev.materii.gloom.util.supportsMonet)
+    var pitchBlack by booleanPreference("pitch_black", false)
 
     var userAvatarShape by enumPreference("user_avatar_shape", AvatarShape.Circle)
     var userAvatarRadius by intPreference("user_avatar_radius", 31)
