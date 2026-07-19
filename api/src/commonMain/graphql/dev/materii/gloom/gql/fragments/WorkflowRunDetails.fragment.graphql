@@ -1,0 +1,68 @@
+fragment WorkflowRunDetails on WorkflowRun {
+    id
+    runNumber
+    title
+    event
+    createdAt
+    updatedAt
+    url
+    workflow {
+        name
+    }
+    checkSuite {
+        status
+        conclusion
+        branch {
+            name
+        }
+        commit {
+            abbreviatedOid
+            messageHeadline
+        }
+        creator {
+            login
+            avatarUrl
+        }
+        duration
+        checkRuns(first: 30) {
+            nodes {
+                ...WorkflowJobDetails
+            }
+        }
+        artifacts(first: 20) {
+            nodes {
+                ...WorkflowArtifactDetails
+            }
+        }
+    }
+}
+
+fragment WorkflowJobDetails on CheckRun {
+    id
+    name
+    status
+    conclusion
+    startedAt
+    completedAt
+    duration
+    steps(first: 50) {
+        nodes {
+            ...WorkflowStepDetails
+        }
+    }
+}
+
+fragment WorkflowStepDetails on CheckStep {
+    name
+    status
+    conclusion
+    number
+    secondsToCompletion
+}
+
+
+fragment WorkflowArtifactDetails on Artifact {
+    name
+    size
+    expired
+}

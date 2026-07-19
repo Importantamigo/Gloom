@@ -141,7 +141,7 @@ class HomeScreen: Tab {
 
                                     RecommendedRepoItem(
                                         item = recommendedRepoItem,
-                                        starData = starData,
+                                        starData = starData as Pair<Boolean, Int>?,
                                         onStarClick = viewModel::starRepo,
                                         onUnstarClick = viewModel::unstarRepo
                                     )

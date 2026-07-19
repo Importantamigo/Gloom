@@ -7,7 +7,6 @@ fragment IssueOverview on Issue {
     }
     createdAt
     state
-    stateReason
     comments {
         totalCount
     }

@@ -9,24 +9,24 @@ import androidx.compose.runtime.Composable
 import dev.icerock.moko.resources.compose.stringResource
 import dev.materii.gloom.Res
 import dev.materii.gloom.gql.fragment.IssueOverview
-import dev.materii.gloom.gql.type.IssueStateReason
+import dev.materii.gloom.gql.type.IssueState
 import dev.materii.gloom.ui.theme.gloomColorScheme
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
 
 @Composable
 fun IssueItem(issue: IssueOverview) {
-    val (icon, color, titleCDRes) = when (issue.stateReason) {
-        IssueStateReason.COMPLETED -> Triple(
+    val (icon, color, titleCDRes) = when (issue.state) {
+        IssueState.CLOSED -> Triple(
             Icons.Outlined.CheckCircle,
             MaterialTheme.gloomColorScheme.statusPurple,
             Res.strings.cd_issue_title_completed
         )
 
-        IssueStateReason.NOT_PLANNED -> Triple(
+        IssueState.OPEN -> Triple(
             Icons.Outlined.DoNotDisturb,
             MaterialTheme.gloomColorScheme.statusGrey,
-            Res.strings.cd_issue_title_not_planned
+            Res.strings.cd_issue_title_opened
         )
 
         else -> Triple(

@@ -1,0 +1,29 @@
+fragment WorkflowOverview on Workflow {
+    id
+    name
+    state
+    runs(first: 1, orderBy: { field: CREATED_AT, direction: DESC }) {
+        nodes {
+            ...WorkflowRunOverview
+        }
+    }
+}
+
+fragment WorkflowRunOverview on WorkflowRun {
+    id
+    runNumber
+    title
+    event
+    createdAt
+    checkSuite {
+        status
+        conclusion
+        branch {
+            name
+        }
+        creator {
+            login
+            avatarUrl
+        }
+    }
+}

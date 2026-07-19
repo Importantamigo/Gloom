@@ -1,5 +1,6 @@
 package dev.materii.gloom.ui.screen.repo.component
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Cancel
@@ -18,23 +19,25 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import dev.materii.gloom.gql.RepoWorkflowsQuery
+import dev.materii.gloom.gql.fragment.WorkflowOverview
 import dev.materii.gloom.gql.type.CheckConclusionState
 import dev.materii.gloom.gql.type.CheckStatusState
 import dev.materii.gloom.ui.component.Label
 import dev.materii.gloom.util.TimeUtils
-import kotlinx.datetime.Instant
 
 @Composable
 fun WorkflowRunItem(
-    workflow: RepoWorkflowsQuery.Node,
-    modifier: Modifier = Modifier
+    workflow: WorkflowOverview,
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit = {},
 ) {
-    val latestRun = workflow.runs.nodes?.firstOrNull()
+    val latestRun = workflow.runs.nodes?.firstOrNull()?.workflowRunOverview
 
     Column(
         verticalArrangement = Arrangement.spacedBy(10.dp),
-        modifier = modifier.padding(16.dp)
+        modifier = modifier
+            .clickable(onClick = onClick)
+            .padding(16.dp)
     ) {
         Row(
             horizontalArrangement = Arrangement.spacedBy(16.dp),
@@ -46,7 +49,6 @@ fun WorkflowRunItem(
                 conclusion = latestRun?.checkSuite?.conclusion,
                 modifier = Modifier.size(16.dp)
             )
-
             Text(
                 text = latestRun?.title ?: workflow.name,
                 style = MaterialTheme.typography.bodyMedium,
@@ -56,10 +58,9 @@ fun WorkflowRunItem(
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f)
             )
-
             latestRun?.createdAt?.let {
                 Text(
-                    text = TimeUtils.getTimeSince(Instant.parse(it.toString())),
+                    text = TimeUtils.getTimeSince(it),  // already an Instant
                     style = MaterialTheme.typography.labelLarge,
                     color = LocalContentColor.current.copy(alpha = 0.5f),
                     maxLines = 1
@@ -79,7 +80,6 @@ fun WorkflowRunItem(
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f)
             )
-
             latestRun?.checkSuite?.branch?.name?.let { branch ->
                 Label(
                     text = branch,
@@ -88,7 +88,6 @@ fun WorkflowRunItem(
                     fillColor = MaterialTheme.colorScheme.secondaryContainer
                 )
             }
-
             latestRun?.runNumber?.let {
                 Text(
                     text = "#$it",

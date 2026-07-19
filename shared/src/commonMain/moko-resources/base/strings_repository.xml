@@ -76,5 +76,9 @@
 
     <!-- Actions -->
     <string name="repo_tab_actions">Actions</string>
+    <string name="title_workflow_run">Workflow Run</string>
+    <string name="title_jobs">Jobs</string>
+    <string name="title_artifacts">Artifacts</string>
+    <string name="label_expired">Expired</string>
     <!--          -->
 </resources>

@@ -55,9 +55,7 @@ class GraphQLService(
                 cursor = if (after != null) Optional.present(after) else Optional.absent(),
                 total = if (count != null) Optional.present(count) else Optional.absent()
             )
-        )
-            .addToken()
-            .response()
+        ).addToken().response()
     }
 
     suspend fun getStarredRepositories(
@@ -87,11 +85,8 @@ class GraphQLService(
                 cursor = if (after != null) Optional.present(after) else Optional.absent(),
                 total = if (count != null) Optional.present(count) else Optional.absent()
             )
-        )
-            .addToken()
-            .response()
+        ).addToken().response()
     }
-
     suspend fun getFollowers(
         username: String,
         after: String? = null,
@@ -139,7 +134,6 @@ class GraphQLService(
             .addToken()
             .response()
     }
-
     suspend fun followUser(id: String) = withContext(Dispatchers.IO) {
         client.mutation(FollowUserMutation(id))
             .addToken()
@@ -330,6 +324,13 @@ class GraphQLService(
     suspend fun getRepoWorkflows(owner: String, name: String, after: String? = null) =
         withContext(Dispatchers.IO) {
             client.query(RepoWorkflowsQuery(owner, name, after.toOptional()))
+                .addToken()
+                .response()
+        }
+
+    suspend fun getWorkflowRunDetails(id: String) =
+        withContext(Dispatchers.IO) {
+            client.query(WorkflowRunDetailsQuery(id))
                 .addToken()
                 .response()
         }

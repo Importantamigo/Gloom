@@ -47,5 +47,5 @@ fun viewModelModule() = module {
     factoryOf(::RepoContributorsViewModel)
     factoryOf(::LicenseViewModel)
     factoryOf(::RepoActionsViewModel)
-
+    factoryOf(::WorkflowRunViewModel)
 }

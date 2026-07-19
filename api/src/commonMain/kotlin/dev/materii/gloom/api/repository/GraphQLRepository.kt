@@ -172,7 +172,15 @@ class GraphQLRepository(
         }
 
     suspend fun getRepoWorkflows(owner: String, name: String, after: String? = null) =
-        service.getRepoWorkflows(owner, name, after)
+        service.getRepoWorkflows(owner, name, after).transform {
+            it.repository?.workflows?.nodesFilterNotNull()?.map { node -> node.workflowOverview }
+                ?: emptyList()
+        }
+
+    suspend fun getWorkflowRunDetails(id: String) =
+        service.getWorkflowRunDetails(id).transform {
+            it.node?.onWorkflowRun?.workflowRunDetails
+        }
 
     suspend fun react(id: String, reaction: ReactionContent) = service.react(id, reaction)
 

@@ -11,6 +11,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
 import cafe.adriel.voyager.koin.koinScreenModel
+import cafe.adriel.voyager.navigator.LocalNavigator
+import cafe.adriel.voyager.navigator.currentOrThrow
 import cafe.adriel.voyager.navigator.tab.Tab
 import cafe.adriel.voyager.navigator.tab.TabOptions
 import com.benasher44.uuid.uuid4
@@ -19,6 +21,7 @@ import dev.materii.gloom.Res
 import dev.materii.gloom.ui.component.ThinDivider
 import dev.materii.gloom.ui.screen.repo.component.WorkflowRunItem
 import dev.materii.gloom.ui.screen.repo.viewmodel.RepoActionsViewModel
+import dev.materii.gloom.ui.util.NavigationUtil.navigate
 import org.koin.core.parameter.parametersOf
 
 class ActionsTab(
@@ -35,6 +38,7 @@ class ActionsTab(
     override fun Content() {
         val viewModel: RepoActionsViewModel = koinScreenModel { parametersOf(owner, name) }
         val uiState by viewModel.uiState.collectAsState()
+        val nav = LocalNavigator.currentOrThrow  // Hoisted to composable scope
 
         PullToRefreshBox(
             isRefreshing = uiState is RepoActionsViewModel.UiState.Loading,
@@ -43,9 +47,13 @@ class ActionsTab(
         ) {
             when (val state = uiState) {
                 is RepoActionsViewModel.UiState.Loaded -> {
-                    LazyColumn {
+                    LazyColumn(modifier = Modifier.fillMaxSize()) {
                         items(state.workflows, key = { it.id }) { workflow ->
-                            WorkflowRunItem(workflow)
+                            val latestRunId = workflow.runs.nodes?.firstOrNull()?.workflowRunOverview?.id
+                            WorkflowRunItem(
+                                workflow = workflow,
+                                onClick = { latestRunId?.let { nav.navigate(WorkflowRunScreen(it)) } }
+                            )
                             ThinDivider()
                         }
                     }

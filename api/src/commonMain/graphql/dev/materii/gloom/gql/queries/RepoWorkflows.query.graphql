@@ -6,29 +6,7 @@ query RepoWorkflowsQuery($owner: String!, $name: String!, $after: String) {
                 endCursor
             }
             nodes {
-                id
-                name
-                state
-                runs(first: 1, orderBy: { field: CREATED_AT, direction: DESC }) {
-                    nodes {
-                        id
-                        runNumber
-                        title
-                        event
-                        createdAt
-                        checkSuite {
-                            status
-                            conclusion
-                            branch {
-                                name
-                            }
-                            creator {
-                                login
-                                avatarUrl
-                            }
-                        }
-                    }
-                }
+                ...WorkflowOverview
             }
         }
     }
