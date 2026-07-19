@@ -1,21 +1,17 @@
 package dev.materii.gloom.ui.screen.repo.tab
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.AccountTree
-import androidx.compose.material.icons.outlined.ArrowDropDown
 import androidx.compose.material.icons.outlined.Commit
 import androidx.compose.material3.*
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextOverflow
@@ -30,6 +26,7 @@ import cafe.adriel.voyager.navigator.tab.TabOptions
 import com.benasher44.uuid.uuid4
 import dev.icerock.moko.resources.compose.stringResource
 import dev.materii.gloom.Res
+import dev.materii.gloom.ui.component.BranchChip
 import dev.materii.gloom.ui.component.Label
 import dev.materii.gloom.ui.screen.explorer.DirectoryListingScreen
 import dev.materii.gloom.ui.screen.repo.CommitsScreen
@@ -125,28 +122,10 @@ class CodeTab(
                                         )
                                     }
 
-                                    Row(
-                                        verticalAlignment = Alignment.CenterVertically,
-                                        horizontalArrangement = Arrangement.spacedBy(4.dp),
-                                        modifier = Modifier
-                                            .clip(CircleShape)
-                                            .background(MaterialTheme.colorScheme.secondaryContainer)
-                                            .clickable { showBranchSheet = true }
-                                            .padding(vertical = 5.dp, horizontal = 10.dp)
-                                    ) {
-                                        Text(
-                                            text = state.selectedBranch,
-                                            style = MaterialTheme.typography.labelSmall,
-                                            fontSize = 10.sp,
-                                            color = MaterialTheme.colorScheme.onSecondaryContainer
-                                        )
-                                        Icon(
-                                            Icons.Outlined.ArrowDropDown,
-                                            contentDescription = null,
-                                            modifier = Modifier.size(14.dp),
-                                            tint = MaterialTheme.colorScheme.onSecondaryContainer
-                                        )
-                                    }
+                                    BranchChip(
+                                        branch = state.selectedBranch,
+                                        showArrow = true,
+                                        onClick = { showBranchSheet = true })
                                 }
                             }
                         }

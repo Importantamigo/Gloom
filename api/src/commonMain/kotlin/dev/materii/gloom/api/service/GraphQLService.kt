@@ -327,6 +327,12 @@ class GraphQLService(
                 .addToken()
                 .response()
         }
+    suspend fun getRepoWorkflows(owner: String, name: String, after: String? = null) =
+        withContext(Dispatchers.IO) {
+            client.query(RepoWorkflowsQuery(owner, name, after.toOptional()))
+                .addToken()
+                .response()
+        }
 
     suspend fun react(id: String, reaction: ReactionContent) = withContext(Dispatchers.IO) {
         client.mutation(ReactMutation(id, reaction))

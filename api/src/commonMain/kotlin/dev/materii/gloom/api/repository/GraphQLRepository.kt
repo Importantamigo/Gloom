@@ -171,6 +171,9 @@ class GraphQLRepository(
             data.repository?.`object`?.onCommit?.commitDetails
         }
 
+    suspend fun getRepoWorkflows(owner: String, name: String, after: String? = null) =
+        service.getRepoWorkflows(owner, name, after)
+
     suspend fun react(id: String, reaction: ReactionContent) = service.react(id, reaction)
 
     suspend fun unreact(id: String, reaction: ReactionContent) = service.unreact(id, reaction)

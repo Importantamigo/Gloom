@@ -73,4 +73,8 @@
 
     <string name="label_all_releases">All releases</string>
     <!--          -->
+
+    <!-- Actions -->
+    <string name="repo_tab_actions">Actions</string>
+    <!--          -->
 </resources>

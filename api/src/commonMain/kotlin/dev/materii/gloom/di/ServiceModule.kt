@@ -5,6 +5,7 @@ import com.apollographql.apollo.cache.normalized.api.MemoryCacheFactory
 import com.apollographql.apollo.cache.normalized.normalizedCache
 import com.apollographql.apollo.network.http.LoggingInterceptor
 import dev.materii.gloom.api.URLs
+import dev.materii.gloom.api.repository.GithubRepository
 import dev.materii.gloom.api.service.GithubApiService
 import dev.materii.gloom.api.service.GithubAuthApiService
 import dev.materii.gloom.api.service.GraphQLService
@@ -55,5 +56,5 @@ fun serviceModule() = module {
 
     singleOf(::provideApolloClient)
     singleOf(::GraphQLService)
-
+    singleOf(::GithubRepository)
 }

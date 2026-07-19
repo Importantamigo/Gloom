@@ -46,5 +46,6 @@ fun viewModelModule() = module {
     factoryOf(::RepoCommitsViewModel)
     factoryOf(::RepoContributorsViewModel)
     factoryOf(::LicenseViewModel)
+    factoryOf(::RepoActionsViewModel)
 
 }

@@ -25,7 +25,8 @@ class RepoViewModel(
         CodeTab(owner, name),
         IssuesTab(owner, name),
         PullRequestTab(owner, name),
-        ReleasesTab(owner, name)
+        ReleasesTab(owner, name),
+        ActionsTab(owner, name)
     )
 
     val badgeCounts = mutableStateMapOf<Int, Int>()
