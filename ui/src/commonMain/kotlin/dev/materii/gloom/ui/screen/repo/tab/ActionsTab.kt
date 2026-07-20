@@ -2,14 +2,15 @@ package dev.materii.gloom.ui.screen.repo.tab
 
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
+import androidx.paging.LoadState
+import androidx.paging.compose.collectAsLazyPagingItems
+import androidx.paging.compose.itemContentType
+import androidx.paging.compose.itemKey
 import cafe.adriel.voyager.koin.koinScreenModel
 import cafe.adriel.voyager.navigator.LocalNavigator
 import cafe.adriel.voyager.navigator.currentOrThrow
@@ -37,30 +38,28 @@ class ActionsTab(
     @OptIn(ExperimentalMaterial3Api::class)
     override fun Content() {
         val viewModel: RepoActionsViewModel = koinScreenModel { parametersOf(owner, name) }
-        val uiState by viewModel.uiState.collectAsState()
-        val nav = LocalNavigator.currentOrThrow  // Hoisted to composable scope
+        val items = viewModel.items.collectAsLazyPagingItems()
+        val nav = LocalNavigator.currentOrThrow
 
         PullToRefreshBox(
-            isRefreshing = uiState is RepoActionsViewModel.UiState.Loading,
-            onRefresh = viewModel::load,
+            isRefreshing = items.loadState.refresh is LoadState.Loading,
+            onRefresh = { items.refresh() },
             modifier = Modifier.fillMaxSize().clipToBounds()
         ) {
-            when (val state = uiState) {
-                is RepoActionsViewModel.UiState.Loaded -> {
-                    LazyColumn(modifier = Modifier.fillMaxSize()) {
-                        items(state.workflows, key = { it.id }) { workflow ->
-                            val latestRunId = workflow.runs.nodes?.firstOrNull()?.workflowRunOverview?.id
-                            WorkflowRunItem(
-                                workflow = workflow,
-                                onClick = { latestRunId?.let { nav.navigate(WorkflowRunScreen(it)) } }
-                            )
-                            ThinDivider()
-                        }
+            LazyColumn(modifier = Modifier.fillMaxSize()) {
+                items(
+                    count = items.itemCount,
+                    key = items.itemKey { it.id },
+                    contentType = items.itemContentType { "workflow_run" }
+                ) { index ->
+                    items[index]?.let { run ->
+                        WorkflowRunItem(
+                            run = run,
+                            onClick = { nav.navigate(WorkflowRunScreen(owner, name, run.id.toString())) }
+                        )
+                        ThinDivider()
                     }
                 }
-
-                is RepoActionsViewModel.UiState.Loading -> {}
-                is RepoActionsViewModel.UiState.Error -> {}
             }
         }
     }

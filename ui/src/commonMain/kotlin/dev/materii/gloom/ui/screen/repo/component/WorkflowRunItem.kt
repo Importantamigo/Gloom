@@ -19,23 +19,20 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import dev.materii.gloom.gql.fragment.WorkflowOverview
-import dev.materii.gloom.gql.type.CheckConclusionState
-import dev.materii.gloom.gql.type.CheckStatusState
+import dev.materii.gloom.api.model.ModelWorkflowRun
 import dev.materii.gloom.ui.component.Label
 import dev.materii.gloom.util.TimeUtils
 
 @Composable
 fun WorkflowRunItem(
-    workflow: WorkflowOverview,
+    run: ModelWorkflowRun,
     modifier: Modifier = Modifier,
     onClick: () -> Unit = {},
 ) {
-    val latestRun = workflow.runs.nodes?.firstOrNull()?.workflowRunOverview
-
     Column(
         verticalArrangement = Arrangement.spacedBy(10.dp),
         modifier = modifier
+            .fillMaxWidth()
             .clickable(onClick = onClick)
             .padding(16.dp)
     ) {
@@ -45,12 +42,12 @@ fun WorkflowRunItem(
             modifier = Modifier.fillMaxWidth()
         ) {
             WorkflowStatusIcon(
-                status = latestRun?.checkSuite?.status,
-                conclusion = latestRun?.checkSuite?.conclusion,
+                status = run.status,
+                conclusion = run.conclusion,
                 modifier = Modifier.size(16.dp)
             )
             Text(
-                text = latestRun?.title ?: workflow.name,
+                text = run.displayTitle ?: run.name ?: "",
                 style = MaterialTheme.typography.bodyMedium,
                 fontSize = 15.sp,
                 fontWeight = FontWeight.Bold,
@@ -58,14 +55,12 @@ fun WorkflowRunItem(
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f)
             )
-            latestRun?.createdAt?.let {
-                Text(
-                    text = TimeUtils.getTimeSince(it),  // already an Instant
-                    style = MaterialTheme.typography.labelLarge,
-                    color = LocalContentColor.current.copy(alpha = 0.5f),
-                    maxLines = 1
-                )
-            }
+            Text(
+                text = TimeUtils.getTimeSince(run.createdAt),
+                style = MaterialTheme.typography.labelLarge,
+                color = LocalContentColor.current.copy(alpha = 0.5f),
+                maxLines = 1
+            )
         }
 
         Row(
@@ -73,14 +68,14 @@ fun WorkflowRunItem(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                text = workflow.name,
+                text = run.name ?: "",
                 style = MaterialTheme.typography.labelMedium,
                 color = LocalContentColor.current.copy(alpha = 0.5f),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f)
             )
-            latestRun?.checkSuite?.branch?.name?.let { branch ->
+            run.headBranch?.let { branch ->
                 Label(
                     text = branch,
                     textColor = MaterialTheme.colorScheme.onSecondaryContainer,
@@ -88,34 +83,32 @@ fun WorkflowRunItem(
                     fillColor = MaterialTheme.colorScheme.secondaryContainer
                 )
             }
-            latestRun?.runNumber?.let {
-                Text(
-                    text = "#$it",
-                    style = MaterialTheme.typography.labelMedium,
-                    color = LocalContentColor.current.copy(alpha = 0.5f)
-                )
-            }
+            Text(
+                text = "#${run.runNumber}",
+                style = MaterialTheme.typography.labelMedium,
+                color = LocalContentColor.current.copy(alpha = 0.5f)
+            )
         }
     }
 }
 
 @Composable
 private fun WorkflowStatusIcon(
-    status: CheckStatusState?,
-    conclusion: CheckConclusionState?,
+    status: String?,
+    conclusion: String?,
     modifier: Modifier = Modifier
 ) {
     val (icon, tint) = when {
-        status == CheckStatusState.IN_PROGRESS -> Icons.Outlined.Schedule to MaterialTheme.colorScheme.primary
-        status == CheckStatusState.QUEUED -> Icons.Outlined.RadioButtonUnchecked to LocalContentColor.current.copy(alpha = 0.5f)
-        conclusion == CheckConclusionState.SUCCESS -> Icons.Outlined.CheckCircle to Color(0xFF2DA44E)
-        conclusion == CheckConclusionState.FAILURE -> Icons.Outlined.Cancel to MaterialTheme.colorScheme.error
+        status == "in_progress" -> Icons.Outlined.Schedule to MaterialTheme.colorScheme.primary
+        status == "queued" -> Icons.Outlined.RadioButtonUnchecked to LocalContentColor.current.copy(alpha = 0.5f)
+        conclusion == "success" -> Icons.Outlined.CheckCircle to Color(0xFF2DA44E)
+        conclusion == "failure" -> Icons.Outlined.Cancel to MaterialTheme.colorScheme.error
         else -> Icons.Outlined.RadioButtonUnchecked to LocalContentColor.current.copy(alpha = 0.5f)
     }
 
     Icon(
         imageVector = icon,
-        contentDescription = conclusion?.name ?: status?.name,
+        contentDescription = conclusion ?: status,
         tint = tint,
         modifier = modifier
     )

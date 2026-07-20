@@ -1,8 +1,3 @@
-// TODO
-// This whole screen is temp
-// this will all be refactored after I figure out how to implement the other stuff
-
-
 package dev.materii.gloom.ui.screen.repo.tab
 
 import androidx.compose.foundation.clickable
@@ -29,25 +24,30 @@ import cafe.adriel.voyager.navigator.LocalNavigator
 import cafe.adriel.voyager.navigator.currentOrThrow
 import dev.icerock.moko.resources.compose.stringResource
 import dev.materii.gloom.Res
-import dev.materii.gloom.gql.fragment.WorkflowArtifactDetails
-import dev.materii.gloom.gql.fragment.WorkflowJobDetails
-import dev.materii.gloom.gql.fragment.WorkflowRunDetails
-import dev.materii.gloom.gql.type.CheckConclusionState
-import dev.materii.gloom.gql.type.CheckStatusState
+import dev.materii.gloom.api.model.ModelWorkflowArtifact
+import dev.materii.gloom.api.model.ModelWorkflowJob
+import dev.materii.gloom.api.model.ModelWorkflowRunDetails
+import dev.materii.gloom.domain.manager.DownloadManager
 import dev.materii.gloom.ui.component.Avatar
 import dev.materii.gloom.ui.component.Label
 import dev.materii.gloom.ui.component.ThinDivider
 import dev.materii.gloom.ui.screen.repo.viewmodel.WorkflowRunViewModel
-import dev.materii.gloom.util.LocalLinkHandler
 import dev.materii.gloom.util.TimeUtils
+import org.koin.compose.koinInject
 import org.koin.core.parameter.parametersOf
 
-class WorkflowRunScreen(private val id: String) : Screen {
+class WorkflowRunScreen(
+    private val owner: String,
+    private val name: String,
+    private val runId: String
+) : Screen {
+
+    override val key = "WorkflowRunScreen-$runId"
 
     @Composable
     @OptIn(ExperimentalMaterial3Api::class)
     override fun Content() {
-        val viewModel: WorkflowRunViewModel = koinScreenModel { parametersOf(id) }
+        val viewModel: WorkflowRunViewModel = koinScreenModel { parametersOf(owner, name, runId) }
         val uiState by viewModel.uiState.collectAsState()
         val nav = LocalNavigator.currentOrThrow
 
@@ -72,7 +72,12 @@ class WorkflowRunScreen(private val id: String) : Screen {
                     .clipToBounds()
             ) {
                 when (val state = uiState) {
-                    is WorkflowRunViewModel.UiState.Loaded -> WorkflowRunContent(state.run)
+                    is WorkflowRunViewModel.UiState.Loaded -> WorkflowRunContent(
+                        run = state.run,
+                        jobs = state.jobs,
+                        artifacts = state.artifacts
+                    )
+
                     is WorkflowRunViewModel.UiState.Loading -> {}
                     is WorkflowRunViewModel.UiState.Error -> {}
                 }
@@ -82,11 +87,11 @@ class WorkflowRunScreen(private val id: String) : Screen {
 }
 
 @Composable
-private fun WorkflowRunContent(run: WorkflowRunDetails) {
-    val checkSuite = run.checkSuite
-    val jobs = checkSuite.checkRuns?.nodes?.filterNotNull()?.map { it.workflowJobDetails } ?: emptyList()
-    val artifacts = checkSuite.artifacts?.nodes?.filterNotNull()?.map { it.workflowArtifactDetails } ?: emptyList()
-
+private fun WorkflowRunContent(
+    run: ModelWorkflowRunDetails,
+    jobs: List<ModelWorkflowJob>,
+    artifacts: List<ModelWorkflowArtifact>
+) {
     LazyColumn(modifier = Modifier.fillMaxSize()) {
         item {
             Column(
@@ -94,7 +99,7 @@ private fun WorkflowRunContent(run: WorkflowRunDetails) {
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 Text(
-                    text = run.title ?: run.workflow.name,
+                    text = run.displayTitle ?: run.name ?: "",
                     style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold
                 )
@@ -102,9 +107,19 @@ private fun WorkflowRunContent(run: WorkflowRunDetails) {
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    WorkflowStatusChip(status = checkSuite.status, conclusion = checkSuite.conclusion)
+                    val (text, color) = when {
+                        run.status == "in_progress" -> "In progress" to MaterialTheme.colorScheme.primary
+                        run.status == "queued" -> "Queued" to LocalContentColor.current.copy(alpha = 0.5f)
+                        run.conclusion == "success" -> "Success" to Color(0xFF2DA44E)
+                        run.conclusion == "failure" -> "Failed" to MaterialTheme.colorScheme.error
+                        run.conclusion == "cancelled" -> "Cancelled" to LocalContentColor.current.copy(alpha = 0.5f)
+                        run.conclusion == "skipped" -> "Skipped" to LocalContentColor.current.copy(alpha = 0.5f)
+                        run.conclusion == "timed_out" -> "Timed out" to MaterialTheme.colorScheme.error
+                        else -> "Unknown" to LocalContentColor.current.copy(alpha = 0.5f)
+                    }
+                    Label(text = text, textColor = color, borderColor = color)
                     Text(
-                        text = run.workflow.name,
+                        text = run.name ?: "",
                         style = MaterialTheme.typography.labelMedium,
                         color = LocalContentColor.current.copy(alpha = 0.5f)
                     )
@@ -114,26 +129,28 @@ private fun WorkflowRunContent(run: WorkflowRunDetails) {
                         color = LocalContentColor.current.copy(alpha = 0.5f)
                     )
                 }
-                checkSuite.branch?.name?.let { branch ->
+                run.headBranch?.let { branch ->
                     MetaRow(icon = Icons.Outlined.AccountTree, text = branch)
                 }
-                checkSuite.commit.let { commit ->
+                run.headCommit?.let { commit ->
                     MetaRow(
                         icon = Icons.Outlined.Commit,
-                        text = "${commit.abbreviatedOid} · ${commit.messageHeadline}"
+                        text = commit.message?.lines()?.firstOrNull() ?: ""
                     )
                 }
-                checkSuite.creator?.let { creator ->
+                run.actor?.let { actor ->
                     Row(
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Avatar(url = creator.avatarUrl, modifier = Modifier.size(16.dp))
-                        Text(text = creator.login, style = MaterialTheme.typography.labelMedium)
+                        Avatar(url = actor.avatarUrl, modifier = Modifier.size(16.dp))
+                        Text(text = actor.login, style = MaterialTheme.typography.labelMedium)
                     }
                 }
                 MetaRow(icon = Icons.Outlined.Schedule, text = TimeUtils.getTimeSince(run.createdAt))
-                MetaRow(icon = Icons.Outlined.Timer, text = formatDuration(checkSuite.duration))
+                run.runDurationMs?.let { duration ->
+                    MetaRow(icon = Icons.Outlined.Timer, text = formatDuration((duration / 1000).toInt()))
+                }
             }
             ThinDivider()
         }
@@ -147,7 +164,7 @@ private fun WorkflowRunContent(run: WorkflowRunDetails) {
                     modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp)
                 )
             }
-            items(items = jobs, key = { it.id }) { job ->
+            items(jobs, key = { it.id }) { job ->
                 JobItem(job)
                 ThinDivider()
             }
@@ -162,8 +179,8 @@ private fun WorkflowRunContent(run: WorkflowRunDetails) {
                     modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp)
                 )
             }
-            items(artifacts, key = { it.name }) { artifact ->
-                ArtifactItem(artifact, run.url)
+            items(artifacts, key = { it.id }) { artifact ->
+                ArtifactItem(artifact)
                 ThinDivider()
             }
         }
@@ -171,9 +188,9 @@ private fun WorkflowRunContent(run: WorkflowRunDetails) {
 }
 
 @Composable
-private fun JobItem(job: WorkflowJobDetails) {
+private fun JobItem(job: ModelWorkflowJob) {
     var expanded by remember { mutableStateOf(false) }
-    val steps = job.steps?.nodes?.filterNotNull()?.map { it.workflowStepDetails } ?: emptyList()
+    val steps = job.steps ?: emptyList()
 
     Column {
         Row(
@@ -193,11 +210,16 @@ private fun JobItem(job: WorkflowJobDetails) {
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
-            Text(
-                text = formatDuration(job.duration),
-                style = MaterialTheme.typography.labelMedium,
-                color = LocalContentColor.current.copy(alpha = 0.5f)
-            )
+            val startedAt = job.startedAt
+            val completedAt = job.completedAt
+            if (startedAt != null && completedAt != null) {
+                val durationMs = completedAt.toEpochMilliseconds() - startedAt.toEpochMilliseconds()
+                Text(
+                    text = formatDuration((durationMs / 1000).toInt()),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = LocalContentColor.current.copy(alpha = 0.5f)
+                )
+            }
             Icon(
                 if (expanded) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore,
                 contentDescription = null,
@@ -222,9 +244,12 @@ private fun JobItem(job: WorkflowJobDetails) {
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
-                    step.secondsToCompletion?.let {
+                    val stepStartedAt = step.startedAt
+                    val stepCompletedAt = step.completedAt
+                    if (stepStartedAt != null && stepCompletedAt != null) {
+                        val durationMs = stepCompletedAt.toEpochMilliseconds() - stepStartedAt.toEpochMilliseconds()
                         Text(
-                            text = formatDuration(it),
+                            text = formatDuration((durationMs / 1000).toInt()),
                             style = MaterialTheme.typography.labelSmall,
                             color = LocalContentColor.current.copy(alpha = 0.5f)
                         )
@@ -236,7 +261,8 @@ private fun JobItem(job: WorkflowJobDetails) {
 }
 
 @Composable
-private fun ArtifactItem(artifact: WorkflowArtifactDetails, runUrl: String) {
+private fun ArtifactItem(artifact: ModelWorkflowArtifact) {
+    val downloadManager: DownloadManager = koinInject()
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -259,7 +285,7 @@ private fun ArtifactItem(artifact: WorkflowArtifactDetails, runUrl: String) {
                 else LocalContentColor.current
             )
             Text(
-                text = formatSize(artifact.size),
+                text = formatSize(artifact.sizeInBytes),
                 style = MaterialTheme.typography.labelSmall,
                 color = LocalContentColor.current.copy(alpha = 0.5f)
             )
@@ -271,10 +297,8 @@ private fun ArtifactItem(artifact: WorkflowArtifactDetails, runUrl: String) {
                 borderColor = MaterialTheme.colorScheme.error
             )
         } else {
-            val linkHandler = LocalLinkHandler.current
-
             IconButton(onClick = {
-                linkHandler.openLink(runUrl)
+                downloadManager.download(artifact.archiveDownloadUrl, "${artifact.name}.zip") {}
             }) {
                 Icon(Icons.Outlined.Download, contentDescription = null)
             }
@@ -283,36 +307,18 @@ private fun ArtifactItem(artifact: WorkflowArtifactDetails, runUrl: String) {
 }
 
 @Composable
-private fun WorkflowStatusChip(
-    status: CheckStatusState,
-    conclusion: CheckConclusionState?
-) {
-    val (text, color) = when {
-        status == CheckStatusState.IN_PROGRESS -> "In progress" to MaterialTheme.colorScheme.primary
-        status == CheckStatusState.QUEUED -> "Queued" to LocalContentColor.current.copy(alpha = 0.5f)
-        conclusion == CheckConclusionState.SUCCESS -> "Success" to Color(0xFF2DA44E)
-        conclusion == CheckConclusionState.FAILURE -> "Failed" to MaterialTheme.colorScheme.error
-        conclusion == CheckConclusionState.CANCELLED -> "Cancelled" to LocalContentColor.current.copy(alpha = 0.5f)
-        conclusion == CheckConclusionState.SKIPPED -> "Skipped" to LocalContentColor.current.copy(alpha = 0.5f)
-        conclusion == CheckConclusionState.TIMED_OUT -> "Timed out" to MaterialTheme.colorScheme.error
-        else -> "Unknown" to LocalContentColor.current.copy(alpha = 0.5f)
-    }
-    Label(text = text, textColor = color, borderColor = color)
-}
-
-@Composable
 private fun StatusIcon(
-    status: CheckStatusState,
-    conclusion: CheckConclusionState?,
+    status: String?,
+    conclusion: String?,
     modifier: Modifier = Modifier
 ) {
     val (icon, tint) = when {
-        status == CheckStatusState.IN_PROGRESS -> Icons.Outlined.Schedule to MaterialTheme.colorScheme.primary
-        status == CheckStatusState.QUEUED -> Icons.Outlined.RadioButtonUnchecked to LocalContentColor.current.copy(alpha = 0.5f)
-        conclusion == CheckConclusionState.SUCCESS -> Icons.Outlined.CheckCircle to Color(0xFF2DA44E)
-        conclusion == CheckConclusionState.FAILURE -> Icons.Outlined.Cancel to MaterialTheme.colorScheme.error
-        conclusion == CheckConclusionState.SKIPPED -> Icons.Outlined.RemoveCircleOutline to LocalContentColor.current.copy(alpha = 0.5f)
-        conclusion == CheckConclusionState.CANCELLED -> Icons.Outlined.Cancel to LocalContentColor.current.copy(alpha = 0.5f)
+        status == "in_progress" -> Icons.Outlined.Schedule to MaterialTheme.colorScheme.primary
+        status == "queued" -> Icons.Outlined.RadioButtonUnchecked to LocalContentColor.current.copy(alpha = 0.5f)
+        conclusion == "success" -> Icons.Outlined.CheckCircle to Color(0xFF2DA44E)
+        conclusion == "failure" -> Icons.Outlined.Cancel to MaterialTheme.colorScheme.error
+        conclusion == "skipped" -> Icons.Outlined.RemoveCircleOutline to LocalContentColor.current.copy(alpha = 0.5f)
+        conclusion == "cancelled" -> Icons.Outlined.Cancel to LocalContentColor.current.copy(alpha = 0.5f)
         else -> Icons.Outlined.RadioButtonUnchecked to LocalContentColor.current.copy(alpha = 0.5f)
     }
     Icon(imageVector = icon, contentDescription = null, tint = tint, modifier = modifier)
@@ -346,7 +352,7 @@ private fun formatDuration(seconds: Int): String {
     return if (m > 0) "${m}m ${s}s" else "${s}s"
 }
 
-private fun formatSize(bytes: Int): String {
+private fun formatSize(bytes: Long): String {
     return when {
         bytes >= 1_048_576 -> "${"%.1f".format(bytes / 1_048_576.0)} MB"
         bytes >= 1_024 -> "${"%.1f".format(bytes / 1_024.0)} KB"

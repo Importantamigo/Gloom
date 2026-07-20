@@ -12,13 +12,13 @@ import android.os.Looper
 import androidx.core.content.getSystemService
 import androidx.core.net.toUri
 import com.benasher44.uuid.uuid4
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
+import kotlinx.coroutines.*
 import java.io.File
+import java.io.IOException
+import java.net.HttpURLConnection
+import java.net.URL
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
-import kotlin.coroutines.suspendCoroutine
 import android.app.DownloadManager as AndroidDownloadManager
 
 actual class DownloadManager(
@@ -33,8 +33,8 @@ actual class DownloadManager(
         Environment.DIRECTORY_DOWNLOADS
     ).resolve("Gloom")
 
-    actual fun download(url: String, block: (String) -> Unit) {
-        val name = url.toUri().lastPathSegment ?: "${uuid4()}.blob"
+    actual fun download(url: String, fileName: String?, block: (String) -> Unit) {
+        val name = fileName ?: url.toUri().lastPathSegment ?: "${uuid4()}.blob"
         downloadScope.launch {
             download(url, File(gloomDownloadFolder, name)).also {
                 Handler(Looper.getMainLooper()).post {
@@ -50,8 +50,28 @@ actual class DownloadManager(
     suspend fun download(url: String, out: File): File {
         out.parentFile?.mkdirs()
 
-        return suspendCoroutine { continuation ->
-            val receiver = object: BroadcastReceiver() {
+        val resolvedUrl = try {
+            withContext(Dispatchers.IO) {
+                (URL(url).openConnection() as HttpURLConnection).run {
+                    instanceFollowRedirects = false
+                    requestMethod = "GET"
+                    setRequestProperty("Authorization", "Bearer ${authManager.authToken}")
+                    connect()
+                    val location = if (responseCode == HttpURLConnection.HTTP_MOVED_TEMP ||
+                        responseCode == HttpURLConnection.HTTP_MOVED_PERM
+                    ) {
+                        getHeaderField("Location")
+                    } else null
+                    disconnect()
+                    location ?: url
+                }
+            }
+        } catch (_: Exception) {
+            url
+        }
+
+        return suspendCancellableCoroutine { continuation ->
+            val receiver = object : BroadcastReceiver() {
                 var dlId = 0L
 
                 @SuppressLint("Range")
@@ -66,7 +86,7 @@ actual class DownloadManager(
                         val cursor = downloadManager.query(this)
                             .apply { moveToFirst() }
 
-                        if (cursor.count == 0) {
+                        if (cursor == null || cursor.count == 0) {
                             -1 to -1
                         } else {
                             val status =
@@ -74,14 +94,15 @@ actual class DownloadManager(
                             val reason =
                                 cursor.run { getInt(getColumnIndex(AndroidDownloadManager.COLUMN_REASON)) }
 
+                            cursor.close()
                             status to reason
                         }
                     }
 
                     when (status) {
-                        -1                                       -> {
+                        -1 -> {
                             context.unregisterReceiver(this)
-                            continuation.resumeWithException(Error("Download canceled"))
+                            continuation.resumeWithException(IOException("Download canceled"))
                         }
 
                         AndroidDownloadManager.STATUS_SUCCESSFUL -> {
@@ -89,14 +110,14 @@ actual class DownloadManager(
                             continuation.resume(out)
                         }
 
-                        AndroidDownloadManager.STATUS_FAILED     -> {
+                        AndroidDownloadManager.STATUS_FAILED -> {
                             context.unregisterReceiver(this)
                             continuation.resumeWithException(
-                                Error("Failed to download $url")
+                                IOException("Failed to download $url (Reason: $reason)")
                             )
                         }
 
-                        else                                     -> {}
+                        else -> {}
                     }
                 }
             }
@@ -115,11 +136,22 @@ actual class DownloadManager(
                 )
             }
 
-            receiver.dlId = AndroidDownloadManager.Request(url.toUri()).run {
+            continuation.invokeOnCancellation {
+                runCatching { context.unregisterReceiver(receiver) }
+                downloadManager.remove(receiver.dlId)
+            }
+
+            receiver.dlId = AndroidDownloadManager.Request(resolvedUrl.toUri()).run {
                 setTitle("Gloom: Downloading ${out.name}")
                 setNotificationVisibility(AndroidDownloadManager.Request.VISIBILITY_VISIBLE)
                 setDestinationUri(out.toUri())
-                addRequestHeader("Authorization", authManager.authToken)
+
+                if (resolvedUrl == url) {
+                    addRequestHeader("Authorization", "Bearer ${authManager.authToken}")
+                }
+
+
+
                 downloadManager.enqueue(this)
             }
         }

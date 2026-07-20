@@ -1,45 +1,31 @@
 package dev.materii.gloom.ui.screen.repo.viewmodel
 
-import cafe.adriel.voyager.core.model.ScreenModel
-import cafe.adriel.voyager.core.model.screenModelScope
-import dev.materii.gloom.api.repository.GraphQLRepository
-import dev.materii.gloom.api.util.GraphQLResponse
-import dev.materii.gloom.gql.fragment.WorkflowOverview
-import dev.materii.gloom.gql.type.WorkflowState
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.launch
+import dev.materii.gloom.api.model.ModelWorkflowRun
+import dev.materii.gloom.api.model.WorkflowRunsResponse
+import dev.materii.gloom.api.repository.GithubRepository
+import dev.materii.gloom.api.util.getOrNull
+import dev.materii.gloom.ui.screen.list.viewmodel.BaseRestListViewModel
 
 class RepoActionsViewModel(
-    private val gql: GraphQLRepository,
+    private val repo: GithubRepository,
     private val owner: String,
     private val name: String
-) : ScreenModel {
+) : BaseRestListViewModel<ModelWorkflowRun, WorkflowRunsResponse?>() {
 
-    sealed interface UiState {
-        data class Loaded(val workflows: List<WorkflowOverview>) : UiState
-
-        object Loading : UiState
-        object Error : UiState
+    override suspend fun loadPage(cursor: String?): WorkflowRunsResponse? {
+        val page = cursor?.toIntOrNull() ?: 1
+        return repo.getWorkflowRuns(owner, name, page).getOrNull()
     }
 
-    private val _uiState = MutableStateFlow<UiState>(UiState.Loading)
-    val uiState = _uiState.asStateFlow()
+    override fun getCursor(data: WorkflowRunsResponse?, currentCursor: String?): String? {
+        val runs = data?.workflowRuns ?: return null
+        if (runs.size < 30) return null
 
-    init {
-        load()
+        val currentPage = currentCursor?.toIntOrNull() ?: 1
+        return (currentPage + 1).toString()
     }
 
-    fun load() {
-        screenModelScope.launch {
-            _uiState.emit(UiState.Loading)
-            val res = gql.getRepoWorkflows(owner, name)
-            _uiState.emit(
-                if (res is GraphQLResponse.Success)
-                    UiState.Loaded(res.data.filter { it.state == WorkflowState.ACTIVE })
-                else
-                    UiState.Error
-            )
-        }
+    override fun createItems(data: WorkflowRunsResponse?): List<ModelWorkflowRun> {
+        return data?.workflowRuns.orEmpty()
     }
 }
