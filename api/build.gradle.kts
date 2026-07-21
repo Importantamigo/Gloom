@@ -1,25 +1,24 @@
 import com.codingfeline.buildkonfig.compiler.FieldSpec
 
 plugins {
-    alias(libs.plugins.android.library)
     alias(libs.plugins.kotlin.multiplatform)
+    alias(libs.plugins.android.kotlin.multiplatform.library)
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.apollo)
     alias(libs.plugins.buildkonfig)
     alias(libs.plugins.aboutlibraries)
 }
 
-android {
-    namespace = "dev.materii.gloom.api"
-
-    defaultConfig {
+kotlin {
+    compilerOptions {
+        optIn.add("kotlin.time.ExperimentalTime")
+    }
+    android {
+        namespace = "dev.materii.gloom.api"
         compileSdk = 35
         minSdk = 21
     }
-}
 
-kotlin {
-    androidTarget()
     jvm("desktop")
 
     jvmToolchain(17)
@@ -45,8 +44,6 @@ apollo {
         introspection {
             endpointUrl = "https://api.github.com/graphql"
             headers = mapOf(
-                // GLOOM_INTROSPECTION_TOKEN Should be set to the authorization token obtained after
-                // logging in to the mobile client, it should start with "gho_"
                 "Authorization" to "Bearer ${System.getenv("GLOOM_INTROSPECTION_TOKEN")}",
                 "User-Agent" to "Apollo GQL Introspection"
             )
@@ -55,11 +52,11 @@ apollo {
 
         mapScalarToKotlinString("URI")
         mapScalarToKotlinString("HTML")
-        mapScalar("Date", "kotlinx.datetime.Instant", "dev.materii.gloom.api.util.DateAdapter")
+        mapScalar("Date", "kotlin.time.Instant", "dev.materii.gloom.api.util.DateAdapter")
         mapScalar(
             "DateTime",
-            "kotlinx.datetime.Instant",
-            "com.apollographql.adapter.datetime.KotlinxInstantAdapter"
+            "kotlin.time.Instant",
+            "com.apollographql.adapter.core.KotlinInstantAdapter"
         )
     }
 }

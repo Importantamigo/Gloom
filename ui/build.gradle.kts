@@ -1,28 +1,20 @@
 plugins {
-    alias(libs.plugins.android.library)
+    alias(libs.plugins.kotlin.multiplatform)
+    alias(libs.plugins.android.kotlin.multiplatform.library)
     alias(libs.plugins.compose)
     alias(libs.plugins.compose.compiler)
-    alias(libs.plugins.kotlin.multiplatform)
     alias(libs.plugins.aboutlibraries)
-}
-
-android {
-    namespace = "dev.materii.gloom.ui"
-
-    defaultConfig {
-        compileSdk = 35
-        minSdk = 21
-    }
-
-    buildFeatures {
-        compose = true
-    }
 }
 
 kotlin {
     applyDefaultHierarchyTemplate()
 
-    androidTarget()
+    android {
+        namespace = "dev.materii.gloom.ui"
+        compileSdk = 35
+        minSdk = 21
+    }
+
     jvm("desktop")
 
     jvmToolchain(17)
@@ -56,7 +48,6 @@ kotlin {
                 implementation(libs.multiplatform.paging.compose)
                 implementation(libs.zoomable)
 
-                // Needed for shared module resources to work
                 implementation(libs.moko.resources.compose)
             }
         }

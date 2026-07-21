@@ -65,7 +65,7 @@ class CodeTab(
                     val commitType = headline
                         .takeIf { ":" in it }
                         ?.substringBefore(":")
-                        ?.takeIf { it.isNotBlank() && it.length < 20 && !it.contains(" ") }
+                        ?.takeIf { it.isNotBlank() && !it.contains(" ") }
                     val commitMessage = if (commitType != null) headline.substringAfter(":").trim() else headline
 
                     Column(

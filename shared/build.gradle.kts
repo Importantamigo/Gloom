@@ -1,28 +1,24 @@
+import com.codingfeline.buildkonfig.compiler.FieldSpec
+
 plugins {
-    alias(libs.plugins.android.library)
+    alias(libs.plugins.kotlin.multiplatform)
+    alias(libs.plugins.android.kotlin.multiplatform.library)
     alias(libs.plugins.compose)
     alias(libs.plugins.compose.compiler)
-    alias(libs.plugins.kotlin.multiplatform)
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.aboutlibraries)
     alias(libs.plugins.moko.resources)
-}
-
-android {
-    namespace = "dev.materii.gloom.shared"
-
-    defaultConfig {
-        compileSdk = 35
-        minSdk = 21
-    }
-
-    buildFeatures {
-        buildConfig = true
-    }
+    alias(libs.plugins.buildkonfig)
 }
 
 kotlin {
-    androidTarget()
+    android {
+        namespace = "dev.materii.gloom.shared"
+        compileSdk = 35
+        minSdk = 21
+
+    }
+
     jvm("desktop")
 
     jvmToolchain(17)
@@ -59,4 +55,16 @@ kotlin {
 multiplatformResources {
     resourcesPackage = "dev.materii.gloom"
     resourcesClassName = "Res"
+}
+
+buildkonfig {
+    packageName = "dev.materii.gloom.shared"
+    defaultConfigs {
+        buildConfigField(FieldSpec.Type.BOOLEAN, "DEBUG", "false")
+    }
+    targetConfigs {
+        create("debug") {
+            buildConfigField(FieldSpec.Type.BOOLEAN, "DEBUG", "true")
+        }
+    }
 }

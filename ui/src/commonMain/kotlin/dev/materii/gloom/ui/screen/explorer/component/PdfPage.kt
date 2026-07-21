@@ -9,28 +9,31 @@ import androidx.compose.ui.Modifier
 import dev.icerock.moko.resources.compose.stringResource
 import dev.materii.gloom.Res
 import dev.materii.gloom.ui.component.ErrorMessage
-import dev.zt64.compose.pdf.RemotePdfState
+import dev.zt64.compose.pdf.PdfState
+import dev.zt64.compose.pdf.component.PdfDefaults
 import net.engawapg.lib.zoomable.rememberZoomState
 import net.engawapg.lib.zoomable.zoomable
 
 @Composable
 fun PdfPage(
-    pdfState: RemotePdfState,
+    pdfState: PdfState,
     page: Int,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onRetryClick: () -> Unit = {}, // TODO: fix retries
+
 ) {
     val zoomState = rememberZoomState()
 
     Box(
         modifier = modifier.fillMaxSize()
     ) {
-        dev.zt64.compose.pdf.component.PdfPage(
+        PdfDefaults.PdfPage(
             state = pdfState,
             index = page,
             errorIndicator = {
                 ErrorMessage(
                     message = stringResource(Res.strings.msg_file_load_error),
-                    onRetryClick = { pdfState.loadPdf() },
+                    onRetryClick = onRetryClick,
                     modifier = Modifier.align(Alignment.Center)
                 )
             },

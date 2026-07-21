@@ -1,7 +1,6 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.compose.compiler)
-    alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.aboutlibraries)
 }
@@ -15,12 +14,12 @@ kotlin {
 }
 
 android {
-    compileSdk = 35
+    compileSdk = 37
     namespace = "dev.materii.gloom"
 
     defaultConfig {
         applicationId = "dev.materii.gloom"
-        minSdk = 21
+        minSdk = 23
         targetSdk = 35
         versionCode = 100
         versionName = "0.1.0"
@@ -55,14 +54,12 @@ android {
         }
     }
 
-    applicationVariants.all {
-        val variant = this
-        outputs
-            .map { it as com.android.build.gradle.internal.api.BaseVariantOutputImpl }
-            .forEach { output ->
-                val outputFileName = "gloom-${variant.buildType.name}.apk"
-                output.outputFileName = outputFileName
+    androidComponents {
+        onVariants { variant ->
+            variant.outputs.forEach { output ->
+                output.outputFileName.set("gloom-${variant.buildType}.apk")
             }
+        }
     }
 
     androidResources {
