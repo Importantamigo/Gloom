@@ -4,8 +4,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
-import dev.materii.gloom.gql.fragment.PullRequestOverview
-import dev.materii.gloom.gql.type.PullRequestState
+import dev.materii.gloom.core.graphql.fragment.PullRequestOverview
+import dev.materii.gloom.core.graphql.type.PullRequestState
 import dev.materii.gloom.shared.R
 import dev.materii.gloom.ui.icon.Custom
 import dev.materii.gloom.ui.icon.custom.ClosedPullRequest

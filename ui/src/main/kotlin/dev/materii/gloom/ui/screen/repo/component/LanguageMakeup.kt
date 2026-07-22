@@ -17,7 +17,7 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import dev.materii.gloom.gql.fragment.Languages
+import dev.materii.gloom.core.graphql.fragment.Languages
 import dev.materii.gloom.shared.R
 import dev.materii.gloom.ui.util.parsedColor
 import java.text.DecimalFormat

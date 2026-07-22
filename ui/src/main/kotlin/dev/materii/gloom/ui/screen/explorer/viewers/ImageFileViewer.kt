@@ -8,13 +8,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import coil3.compose.AsyncImage
-import dev.materii.gloom.gql.fragment.RepoFile
+import dev.materii.gloom.core.graphql.fragment.ImageFile
 import net.engawapg.lib.zoomable.rememberZoomState
 import net.engawapg.lib.zoomable.zoomable
 
 @Composable
 fun ImageFileViewer(
-    imageFile: RepoFile.OnImageFileType,
+    imageFile: ImageFile,
     modifier: Modifier = Modifier
 ) {
     imageFile.url?.let { imageUrl ->

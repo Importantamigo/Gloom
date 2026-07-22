@@ -3,10 +3,10 @@ package dev.materii.gloom.api.repository
 import dev.materii.gloom.api.model.ModelUser
 import dev.materii.gloom.api.service.GraphQLService
 import dev.materii.gloom.api.util.transform
-import dev.materii.gloom.gql.type.IssueState
-import dev.materii.gloom.gql.type.PullRequestState
-import dev.materii.gloom.gql.type.ReactionContent
-import dev.materii.gloom.gql.type.TrendingPeriod
+import dev.materii.gloom.core.graphql.type.IssueState
+import dev.materii.gloom.core.graphql.type.PullRequestState
+import dev.materii.gloom.core.graphql.type.ReactionContent
+import dev.materii.gloom.core.graphql.type.TrendingPeriod
 
 class GraphQLRepository(
     private val service: GraphQLService
@@ -96,15 +96,15 @@ class GraphQLRepository(
     suspend fun getRepoLicense(owner: String, name: String) =
         service.getRepoLicense(owner, name).transform { it.repository?.licenseContents to it.repository?.licenseInfo?.repoLicense }
 
-    suspend fun getRepoFiles(owner: String, name: String, branchAndPath: String) =
-        service.getRepoFiles(owner, name, branchAndPath).transform {
-            it.repository?.gitObject?.treeFragment?.entries?.map { entry -> entry.fileEntryFragment }
+    suspend fun getfiles(owner: String, name: String, branchAndPath: String) =
+        service.getfiles(owner, name, branchAndPath).transform {
+            it.repository?.gitObject?.treeFragment?.entries?.map { entry -> entry.fileEntry }
                 ?: emptyList()
         }
 
-    suspend fun getRepoFile(owner: String, name: String, branch: String, path: String) =
-        service.getRepoFile(owner, name, branch, path)
-            .transform { it.repository?.repoFile }
+    suspend fun getfile(owner: String, name: String, branch: String, path: String) =
+        service.getfile(owner, name, branch, path)
+            .transform { it.repository?.file }
 
     suspend fun getRawMarkdown(owner: String, name: String, branch: String, path: String) =
         service.getRawMarkdown(owner, name, branch, path)
@@ -139,8 +139,7 @@ class GraphQLRepository(
         owner: String,
         name: String,
         after: String? = null,
-        count: Int? = null
-    ) = service.getRepoForks(owner, name, after, count)
+    ) = service.getRepoForks(owner, name, after)
 
     suspend fun getRepoContributors(
         owner: String,

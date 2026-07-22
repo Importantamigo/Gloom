@@ -16,7 +16,7 @@ interface FeedItem {
 
         fun fromFragment(fragment: FeedQuery.Node) = with(fragment) {
             when {
-                createdRepoFeedItem != null -> CreatedRepoFeedItem.fromFragment(createdRepoFeedItem!!)
+                createdRepoFeedItem != null -> createdRepoFeedItem.fromFragment(createdRepoFeedItem!!)
                 followedUserFeedItem != null -> FollowedUserFeedItem.fromFragment(followedUserFeedItem!!)
                 followRecommendationFeedItem != null -> FollowRecommendationFeedItem.fromFragment(followRecommendationFeedItem!!)
                 forkedRepositoryFeedItem != null -> ForkedRepositoryFeedItem.fromFragment(forkedRepositoryFeedItem!!)

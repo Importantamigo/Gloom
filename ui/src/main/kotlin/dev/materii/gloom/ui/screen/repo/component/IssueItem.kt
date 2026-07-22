@@ -7,8 +7,8 @@ import androidx.compose.material.icons.outlined.ModeStandby
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
-import dev.materii.gloom.gql.fragment.IssueOverview
-import dev.materii.gloom.gql.type.IssueStateReason
+import dev.materii.gloom.core.graphql.fragment.IssueOverview
+import dev.materii.gloom.core.graphql.type.IssueStateReason
 import dev.materii.gloom.shared.R
 import dev.materii.gloom.ui.theme.gloomColorScheme
 import kotlinx.collections.immutable.persistentListOf

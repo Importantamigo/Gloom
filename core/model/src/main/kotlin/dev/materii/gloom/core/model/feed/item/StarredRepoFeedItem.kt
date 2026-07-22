@@ -2,7 +2,7 @@ package dev.materii.gloom.core.model.feed.item
 
 import dev.materii.gloom.core.model.feed.entity.FeedActor
 import dev.materii.gloom.core.model.feed.entity.FeedRepository
-import kotlinx.datetime.Instant
+import kotlin.time.Instant
 import dev.materii.gloom.core.graphql.fragment.StarredRepoFeedItem as StarredRepoFeedItemFragment
 
 /**

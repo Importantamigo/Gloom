@@ -7,11 +7,11 @@ import androidx.compose.runtime.setValue
 import cafe.adriel.voyager.core.model.screenModelScope
 import dev.materii.gloom.api.repository.GraphQLRepository
 import dev.materii.gloom.api.util.getOrNull
+import dev.materii.gloom.core.graphql.ReleaseDetailsQuery
+import dev.materii.gloom.core.graphql.fragment.ReleaseAssetFragment
+import dev.materii.gloom.core.graphql.fragment.ReleaseDetails
+import dev.materii.gloom.core.graphql.type.ReactionContent
 import dev.materii.gloom.domain.manager.DownloadManager
-import dev.materii.gloom.gql.ReleaseDetailsQuery
-import dev.materii.gloom.gql.fragment.ReleaseAssetFragment
-import dev.materii.gloom.gql.fragment.ReleaseDetails
-import dev.materii.gloom.gql.type.ReactionContent
 import dev.materii.gloom.ui.screen.list.viewmodel.BaseListViewModel
 import dev.materii.gloom.ui.util.installApks
 import kotlinx.coroutines.launch

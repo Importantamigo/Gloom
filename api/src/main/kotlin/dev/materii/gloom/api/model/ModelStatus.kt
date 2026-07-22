@@ -1,7 +1,7 @@
 package dev.materii.gloom.api.model
 
-import dev.materii.gloom.gql.ProfileQuery
-import dev.materii.gloom.gql.UserProfileQuery
+import dev.materii.gloom.core.graphql.ProfileQuery
+import dev.materii.gloom.core.graphql.UserProfileQuery
 
 data class ModelStatus(
     val emoji: String?,

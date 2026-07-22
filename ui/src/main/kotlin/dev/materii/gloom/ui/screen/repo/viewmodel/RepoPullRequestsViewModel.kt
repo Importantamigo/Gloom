@@ -2,9 +2,9 @@ package dev.materii.gloom.ui.screen.repo.viewmodel
 
 import dev.materii.gloom.api.repository.GraphQLRepository
 import dev.materii.gloom.api.util.getOrNull
-import dev.materii.gloom.gql.RepoPullRequestsQuery
-import dev.materii.gloom.gql.fragment.PullRequestOverview
-import dev.materii.gloom.gql.type.PullRequestState
+import dev.materii.gloom.core.graphql.RepoPullRequestsQuery
+import dev.materii.gloom.core.graphql.fragment.PullRequestOverview
+import dev.materii.gloom.core.graphql.type.PullRequestState
 import dev.materii.gloom.ui.screen.list.viewmodel.BaseListViewModel
 
 class RepoPullRequestsViewModel(

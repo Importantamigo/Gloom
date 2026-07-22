@@ -15,9 +15,12 @@ dependencies {
     api(projects.core.commonApi)
     api(libs.bundles.apollo)
     implementation(libs.koin.core)
+    implementation(libs.kotlinx.datetime)
 }
 
 apollo {
+
+
     service("github") {
         packageName = "dev.materii.gloom.core.graphql"
 
@@ -34,11 +37,17 @@ apollo {
 
         mapScalarToKotlinString("URI")
         mapScalarToKotlinString("HTML")
-        mapScalar("Date", "kotlinx.datetime.Instant", "dev.materii.gloom.api.util.DateAdapter")
+        mapScalar("Date", "kotlin.time.Instant", "dev.materii.gloom.core.graphql.util.DateAdapter")
         mapScalar(
             "DateTime",
-            "kotlinx.datetime.Instant",
-            "com.apollographql.adapter.datetime.KotlinxInstantAdapter"
+            "kotlin.time.Instant",
+            "com.apollographql.adapter.core.KotlinInstantAdapter"
         )
+    }
+}
+
+kotlin {
+    compilerOptions {
+        freeCompilerArgs.add("-opt-in=kotlin.time.ExperimentalTime")
     }
 }

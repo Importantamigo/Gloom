@@ -44,8 +44,8 @@ import dev.materii.gloom.api.dto.user.User
 import dev.materii.gloom.api.model.ModelRepo
 import dev.materii.gloom.api.model.ModelStatus
 import dev.materii.gloom.api.model.ModelUser
+import dev.materii.gloom.core.graphql.type.SocialAccountProvider
 import dev.materii.gloom.domain.manager.ShareManager
-import dev.materii.gloom.gql.type.SocialAccountProvider
 import dev.materii.gloom.shared.R
 import dev.materii.gloom.ui.component.Avatar
 import dev.materii.gloom.ui.component.BackButton

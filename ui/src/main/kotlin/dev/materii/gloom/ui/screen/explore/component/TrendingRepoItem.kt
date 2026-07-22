@@ -17,8 +17,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import dev.materii.gloom.api.dto.user.User
+import dev.materii.gloom.core.graphql.fragment.TrendingRepository
 import dev.materii.gloom.domain.manager.enums.TrendingPeriodPreference
-import dev.materii.gloom.gql.fragment.TrendingRepository
 import dev.materii.gloom.shared.R
 import dev.materii.gloom.ui.component.Avatar
 import dev.materii.gloom.ui.component.LabeledIcon

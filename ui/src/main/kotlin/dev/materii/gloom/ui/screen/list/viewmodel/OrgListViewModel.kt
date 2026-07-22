@@ -3,7 +3,7 @@ package dev.materii.gloom.ui.screen.list.viewmodel
 import dev.materii.gloom.api.model.ModelUser
 import dev.materii.gloom.api.repository.GraphQLRepository
 import dev.materii.gloom.api.util.getOrNull
-import dev.materii.gloom.gql.JoinedOrgsQuery
+import dev.materii.gloom.core.graphql.JoinedOrgsQuery
 
 class OrgListViewModel(
     private val repo: GraphQLRepository,

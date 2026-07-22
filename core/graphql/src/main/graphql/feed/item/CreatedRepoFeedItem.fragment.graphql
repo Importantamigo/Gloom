@@ -1,4 +1,4 @@
-fragment CreatedRepoFeedItem on CreatedRepositoryFeedItem {
+fragment createdRepoFeedItem on CreatedRepositoryFeedItem {
     actor {
         ...FeedActor
     }

@@ -29,10 +29,10 @@ import androidx.paging.compose.itemKey
 import cafe.adriel.voyager.core.screen.Screen
 import cafe.adriel.voyager.koin.koinScreenModel
 import com.benasher44.uuid.uuid4
+import dev.materii.gloom.core.graphql.fragment.ReleaseDetails
 import dev.materii.gloom.domain.manager.DialogManager
 import dev.materii.gloom.domain.manager.DialogState
 import dev.materii.gloom.domain.manager.ShareManager
-import dev.materii.gloom.gql.fragment.ReleaseDetails
 import dev.materii.gloom.shared.R
 import dev.materii.gloom.ui.component.BackButton
 import dev.materii.gloom.ui.component.ThinDivider

@@ -1,5 +1,6 @@
 package dev.materii.gloom.ui.screen.explorer
 
+import android.annotation.SuppressLint
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedContentTransitionScope
 import androidx.compose.animation.animateContentSize
@@ -25,8 +26,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import cafe.adriel.voyager.core.screen.Screen
 import cafe.adriel.voyager.koin.koinScreenModel
+import dev.materii.gloom.core.graphql.fragment.File
 import dev.materii.gloom.domain.manager.ShareManager
-import dev.materii.gloom.gql.fragment.RepoFile
 import dev.materii.gloom.shared.R
 import dev.materii.gloom.ui.component.BackButton
 import dev.materii.gloom.ui.component.DownloadButton
@@ -45,18 +46,17 @@ class FileViewerScreen(
     private val name: String,
     private val branch: String,
     private val path: String
-): Screen {
+) : Screen {
 
     @Composable
     @OptIn(ExperimentalMaterial3Api::class)
     override fun Content() {
-        val viewModel: FileViewerViewModel = koinScreenModel { parametersOf(FileViewerViewModel.Input(owner, name, branch, path)) }
+        val viewModel: FileViewerViewModel =
+            koinScreenModel { parametersOf(FileViewerViewModel.Input(owner, name, branch, path)) }
         val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
         val file = viewModel.file?.gitObject?.onCommit?.file
 
-        var topBarHidden by remember {
-            mutableStateOf(false)
-        }
+        var topBarHidden by remember { mutableStateOf(false) }
 
         Scaffold(
             topBar = { Toolbar(scrollBehavior, viewModel, file, topBarHidden) },
@@ -82,9 +82,7 @@ class FileViewerScreen(
                     false -> FileContent(
                         file = file,
                         viewModel = viewModel,
-                        onHideToggle = {
-                            topBarHidden = !topBarHidden
-                        }
+                        onHideToggle = { topBarHidden = !topBarHidden }
                     )
                 }
             }
@@ -93,14 +91,14 @@ class FileViewerScreen(
 
     @Composable
     private fun FileContent(
-        file: RepoFile.File?,
+        file: File.File?,
         viewModel: FileViewerViewModel,
         onHideToggle: () -> Unit
     ) {
         when (file?.fileType?.__typename) {
             "MarkdownFileType" -> {
                 MarkdownFileViewer(
-                    markdownFile = file.fileType?.onMarkdownFileType!!,
+                    markdownFile = file.fileType?.markdownFile!!,
                     rawFile = viewModel.rawMarkdown,
                     showRaw = viewModel.showRawMarkdown,
                     rawHasError = viewModel.rawMarkdownHasError,
@@ -113,11 +111,11 @@ class FileViewerScreen(
                 )
             }
 
-            "ImageFileType" -> ImageFileViewer(file.fileType?.onImageFileType!!)
-            "PdfFileType" -> PdfFileViewer(file.fileType?.onPdfFileType!!)
+            "ImageFileType" -> ImageFileViewer(file.fileType?.imageFile!!)
+            "PdfFileType" -> PdfFileViewer(file.fileType?.pdfFile!!)
 
             "TextFileType" -> {
-                file.fileType?.onTextFileType?.contentRaw?.let { content ->
+                file.fileType?.textFile?.contentRaw?.let { content ->
                     TextFileViewer(
                         content = content,
                         extension = file.extension ?: "",
@@ -138,37 +136,27 @@ class FileViewerScreen(
     @Composable
     private fun RowScope.FileActions(
         viewModel: FileViewerViewModel,
-        file: RepoFile.File?
+        file: File.File?
     ) {
         val shareManager: ShareManager = koinInject()
         val clipboardManager = LocalClipboardManager.current
         val fileType = file?.fileType?.__typename
 
         if (fileType == "MarkdownFileType") {
-            IconButton(
-                onClick = {
-                    viewModel.toggleMarkdown()
-                }
-            ) {
+            IconButton(onClick = { viewModel.toggleMarkdown() }) {
                 val (icon, contentDescription) = if (!viewModel.showRawMarkdown) {
                     Icons.Outlined.Description to R.string.action_view_raw
                 } else {
                     Icons.Outlined.FormatColorText to R.string.action_view_markdown
                 }
-
-                Icon(
-                    imageVector = icon,
-                    contentDescription = stringResource(contentDescription)
-                )
+                Icon(imageVector = icon, contentDescription = stringResource(contentDescription))
             }
         }
 
         if (fileType == "ImageFileType" || fileType == "PdfFileType") {
-            val url = file.fileType!!.onImageFileType?.url ?: file.fileType!!.onPdfFileType!!.url
+            val url = file.fileType?.imageFile?.url ?: file.fileType?.pdfFile?.url
             if (url != null) {
-                DownloadButton(
-                    downloadUrl = url
-                )
+                DownloadButton(downloadUrl = url)
             }
         }
 
@@ -183,9 +171,7 @@ class FileViewerScreen(
             }
         }
 
-        IconButton(
-            onClick = { shareManager.shareText(viewModel.getFileUrl()) }
-        ) {
+        IconButton(onClick = { shareManager.shareText(viewModel.getFileUrl()) }) {
             Icon(
                 imageVector = Icons.Filled.Share,
                 contentDescription = stringResource(R.string.action_share)
@@ -193,12 +179,13 @@ class FileViewerScreen(
         }
     }
 
+    @SuppressLint("UnusedTargetStateInContentKeyLambda")
     @Composable
     @OptIn(ExperimentalMaterial3Api::class)
     private fun Toolbar(
         scrollBehavior: TopAppBarScrollBehavior,
         viewModel: FileViewerViewModel,
-        file: RepoFile.File?,
+        file: File.File?,
         hidden: Boolean
     ) {
         val text = when {
@@ -223,11 +210,7 @@ class FileViewerScreen(
                                 AnimatedContentTransitionScope.SlideDirection.Down
                             else
                                 AnimatedContentTransitionScope.SlideDirection.Up
-                        slideIntoContainer(direction) {
-                            it * 2
-                        } togetherWith slideOutOfContainer(direction) {
-                            it * 2
-                        }
+                        slideIntoContainer(direction) { it * 2 } togetherWith slideOutOfContainer(direction) { it * 2 }
                     },
                 ) {
                     Text(
@@ -246,10 +229,7 @@ class FileViewerScreen(
                             viewModel.selectedSnippet = ""
                         }
                     ) {
-                        Icon(
-                            imageVector = Icons.Filled.Close,
-                            contentDescription = null
-                        )
+                        Icon(imageVector = Icons.Filled.Close, contentDescription = null)
                     }
                 } else {
                     BackButton()
@@ -269,10 +249,7 @@ class FileViewerScreen(
             ),
             modifier = Modifier
                 .animateContentSize()
-                .thenIf(hidden) {
-                    height(0.dp)
-                }
+                .thenIf(hidden) { height(0.dp) }
         )
     }
-
 }

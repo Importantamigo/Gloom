@@ -1,12 +1,12 @@
 package dev.materii.gloom.api.model
 
 import dev.materii.gloom.api.dto.user.User
-import dev.materii.gloom.gql.*
-import dev.materii.gloom.gql.fragment.Contributions
-import dev.materii.gloom.gql.fragment.OrgSponsoringFragment
-import dev.materii.gloom.gql.fragment.Social
-import dev.materii.gloom.gql.fragment.UserSponsoringFragment
-import dev.materii.gloom.gql.type.SocialAccountProvider
+import dev.materii.gloom.core.graphql.*
+import dev.materii.gloom.core.graphql.fragment.Contributions
+import dev.materii.gloom.core.graphql.fragment.OrgSponsoring
+import dev.materii.gloom.core.graphql.fragment.Social
+import dev.materii.gloom.core.graphql.fragment.UserSponsoring
+import dev.materii.gloom.core.graphql.type.SocialAccountProvider
 import kotlinx.datetime.LocalDateTime
 
 data class ModelUser(
@@ -37,7 +37,7 @@ data class ModelUser(
     val starred: Long? = null,
     val orgs: Long? = null,
     val isMember: Boolean? = null,
-    val pinnedItems: List<dev.materii.gloom.api.model.Pinnable?> = emptyList(),
+    val pinnedItems: List<Pinnable?> = emptyList(),
     val canFollow: Boolean? = null,
     val isFollowing: Boolean? = null,
     val isSupporter: Boolean = false,
@@ -86,8 +86,8 @@ data class ModelUser(
                     username = login,
                     displayName = name,
                     bio = bio,
-                    avatar = avatarUrl.toString(),
-                    readme = profileReadme?.contentHTML?.toString(),
+                    avatar = avatarUrl,
+                    readme = profileReadme?.contentHTML,
                     type = User.Type.USER,
                     company = company,
                     website = websiteUrl.toString(),
@@ -124,8 +124,8 @@ data class ModelUser(
                         username = login,
                         displayName = name,
                         bio = bio,
-                        avatar = avatarUrl.toString(),
-                        readme = profileReadme?.contentHTML?.toString(),
+                        avatar = avatarUrl,
+                        readme = profileReadme?.contentHTML,
                         type = User.Type.USER,
                         company = company,
                         website = websiteUrl.toString(),
@@ -154,8 +154,8 @@ data class ModelUser(
                         username = login,
                         displayName = name,
                         bio = bio,
-                        avatar = avatarUrl.toString(),
-                        readme = readme?.contentHTML?.toString(),
+                        avatar = avatarUrl,
+                        readme = readme?.contentHTML,
                         type = User.Type.ORG,
                         website = websiteUrl.toString(),
                         socials = twitterUsername?.let {
@@ -183,7 +183,7 @@ data class ModelUser(
 
         }
 
-        fun fromJoinedOrgsQuery(joq: JoinedOrgsQuery.Node) = with(joq.orgListOrgFragment) {
+        fun fromJoinedOrgsQuery(joq: JoinedOrgsQuery.Node) = with(joq.orgListOrg) {
             ModelUser(
                 username = login,
                 displayName = name,
@@ -194,7 +194,7 @@ data class ModelUser(
         }
 
         fun fromFollowersQuery(followersQuery: FollowersQuery.Node) =
-            with(followersQuery.userListUserFragment) {
+            with(followersQuery.userListUser) {
                 ModelUser(
                     username = login,
                     displayName = name,
@@ -205,7 +205,7 @@ data class ModelUser(
             }
 
         fun fromFollowingQuery(followingQuery: FollowingQuery.Node) =
-            with(followingQuery.userListUserFragment) {
+            with(followingQuery.userListUser) {
                 ModelUser(
                     username = login,
                     displayName = name,
@@ -215,13 +215,13 @@ data class ModelUser(
                 )
             }
 
-        fun fromSponsoringQuery(sponsoringQuery: UserSponsoringFragment.Node) =
+        fun fromSponsoringQuery(sponsoringQuery: UserSponsoring.Node) =
             with(sponsoringQuery) {
-                val isUser = sponsoringQuery.userListUserFragment != null
-                val isOrg = sponsoringQuery.orgListOrgFragment != null && !isUser
+                val isUser = sponsoringQuery.userListUser != null
+                val isOrg = sponsoringQuery.orgListOrg != null && !isUser
 
                 if (isUser) {
-                    with(sponsoringQuery.userListUserFragment!!) {
+                    with(sponsoringQuery.userListUser!!) {
                         ModelUser(
                             username = login,
                             displayName = name,
@@ -231,7 +231,7 @@ data class ModelUser(
                         )
                     }
                 } else if (isOrg) {
-                    with(sponsoringQuery.orgListOrgFragment!!) {
+                    with(sponsoringQuery.orgListOrg!!) {
                         ModelUser(
                             username = login,
                             displayName = name,
@@ -245,13 +245,13 @@ data class ModelUser(
                 }
             }
 
-        fun fromSponsoringQuery(sponsoringQuery: OrgSponsoringFragment.Node) =
+        fun fromSponsoringQuery(sponsoringQuery: OrgSponsoring.Node) =
             with(sponsoringQuery) {
-                val isUser = sponsoringQuery.userListUserFragment != null
-                val isOrg = sponsoringQuery.orgListOrgFragment != null && !isUser
+                val isUser = sponsoringQuery.userListUser != null
+                val isOrg = sponsoringQuery.orgListOrg != null && !isUser
 
                 if (isUser) {
-                    with(sponsoringQuery.userListUserFragment!!) {
+                    with(sponsoringQuery.userListUser!!) {
                         ModelUser(
                             username = login,
                             displayName = name,
@@ -261,7 +261,7 @@ data class ModelUser(
                         )
                     }
                 } else if (isOrg) {
-                    with(sponsoringQuery.orgListOrgFragment!!) {
+                    with(sponsoringQuery.orgListOrg!!) {
                         ModelUser(
                             username = login,
                             displayName = name,

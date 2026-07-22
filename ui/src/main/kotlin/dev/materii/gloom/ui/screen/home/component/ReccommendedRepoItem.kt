@@ -15,7 +15,7 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
-import dev.materii.gloom.gql.fragment.RecommendedRepositoryFeedItemFragment
+import dev.materii.gloom.core.graphql.fragment.RecommendedRepositoryFeedItemFragment
 import dev.materii.gloom.shared.R
 
 @Composable

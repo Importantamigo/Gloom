@@ -18,7 +18,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import dev.materii.gloom.gql.fragment.CommitDetails
+import dev.materii.gloom.core.graphql.fragment.CommitDetails
 import dev.materii.gloom.shared.R
 import dev.materii.gloom.ui.component.AvatarPile
 import dev.materii.gloom.ui.component.Label

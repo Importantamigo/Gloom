@@ -14,7 +14,7 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.unit.dp
 import cafe.adriel.voyager.navigator.LocalNavigator
 import cafe.adriel.voyager.navigator.currentOrThrow
-import dev.materii.gloom.gql.fragment.FollowedUserFeedItemFragment
+import dev.materii.gloom.core.graphql.fragment.FollowedUserFeedItemFragment
 import dev.materii.gloom.shared.R
 import dev.materii.gloom.ui.screen.profile.ProfileScreen
 import dev.materii.gloom.ui.util.NavigationUtil.navigate

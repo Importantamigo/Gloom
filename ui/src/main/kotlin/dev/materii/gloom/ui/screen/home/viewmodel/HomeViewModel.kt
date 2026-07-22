@@ -6,8 +6,8 @@ import cafe.adriel.voyager.core.model.screenModelScope
 import dev.materii.gloom.api.repository.GraphQLRepository
 import dev.materii.gloom.api.util.getOrNull
 import dev.materii.gloom.api.util.ifSuccessful
-import dev.materii.gloom.gql.FeedQuery
-import dev.materii.gloom.gql.type.ReactionContent
+import dev.materii.gloom.core.graphql.FeedQuery
+import dev.materii.gloom.core.graphql.type.ReactionContent
 import dev.materii.gloom.ui.screen.list.viewmodel.BaseListViewModel
 import kotlinx.coroutines.launch
 

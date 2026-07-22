@@ -19,7 +19,7 @@ import androidx.compose.ui.unit.sp
 import cafe.adriel.voyager.navigator.LocalNavigator
 import cafe.adriel.voyager.navigator.currentOrThrow
 import coil3.compose.AsyncImage
-import dev.materii.gloom.gql.fragment.RepoDetails
+import dev.materii.gloom.core.graphql.fragment.RepoDetails
 import dev.materii.gloom.shared.R
 import dev.materii.gloom.ui.screen.profile.ProfileScreen
 import dev.materii.gloom.ui.util.NavigationUtil.navigate

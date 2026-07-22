@@ -8,15 +8,15 @@ import cafe.adriel.voyager.core.model.ScreenModel
 import cafe.adriel.voyager.core.model.screenModelScope
 import dev.materii.gloom.api.repository.GraphQLRepository
 import dev.materii.gloom.api.util.fold
-import dev.materii.gloom.gql.fragment.FileEntryFragment
+import dev.materii.gloom.core.graphql.fragment.FileEntry
 import kotlinx.coroutines.launch
 
 class DirectoryListingViewModel(
     private val gql: GraphQLRepository,
     private val details: Details
-): ScreenModel {
+) : ScreenModel {
 
-    val entries = mutableStateListOf<FileEntryFragment>()
+    val entries = mutableStateListOf<FileEntry>()
     var isLoading by mutableStateOf(false)
 
     init {
@@ -26,7 +26,7 @@ class DirectoryListingViewModel(
     fun loadEntries() {
         screenModelScope.launch {
             isLoading = true
-            gql.getRepoFiles(details.owner, details.name, details.branchAndPath).fold(
+            gql.getfiles(details.owner, details.name, details.branchAndPath).fold(
                 onSuccess = { directory ->
                     entries.clear()
                     entries.addAll(directory.sortedByDescending { it.type == "tree" })

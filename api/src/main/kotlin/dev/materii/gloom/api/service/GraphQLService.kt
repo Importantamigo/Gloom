@@ -7,12 +7,12 @@ import com.apollographql.apollo.api.Optional
 import com.apollographql.apollo.cache.normalized.doNotStore
 import dev.materii.gloom.api.util.response
 import dev.materii.gloom.api.util.toOptional
+import dev.materii.gloom.core.graphql.*
+import dev.materii.gloom.core.graphql.type.IssueState
+import dev.materii.gloom.core.graphql.type.PullRequestState
+import dev.materii.gloom.core.graphql.type.ReactionContent
+import dev.materii.gloom.core.graphql.type.TrendingPeriod
 import dev.materii.gloom.domain.manager.AuthManager
-import dev.materii.gloom.gql.*
-import dev.materii.gloom.gql.type.IssueState
-import dev.materii.gloom.gql.type.PullRequestState
-import dev.materii.gloom.gql.type.ReactionContent
-import dev.materii.gloom.gql.type.TrendingPeriod
 import io.ktor.http.HttpHeaders
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -170,13 +170,13 @@ class GraphQLService(
     }
 
     suspend fun starRepo(id: String) = withContext(Dispatchers.IO) {
-        client.mutation(StarRepoMutation(id))
+        client.mutation(StarMutation(id))
             .addToken()
             .response()
     }
 
     suspend fun unstarRepo(id: String) = withContext(Dispatchers.IO) {
-        client.mutation(UnstarRepoMutation(id))
+        client.mutation(UnstarMutation(id))
             .addToken()
             .response()
     }
@@ -205,16 +205,16 @@ class GraphQLService(
             .response()
     }
 
-    suspend fun getRepoFiles(owner: String, name: String, branchAndPath: String) =
+    suspend fun getfiles(owner: String, name: String, branchAndPath: String) =
         withContext(Dispatchers.IO) {
-            client.query(RepoFilesQuery(owner, name, branchAndPath))
+            client.query(TreeQuery(owner, name, branchAndPath))
                 .addToken()
                 .response()
         }
 
-    suspend fun getRepoFile(owner: String, name: String, branch: String, path: String) =
+    suspend fun getfile(owner: String, name: String, branch: String, path: String) =
         withContext(Dispatchers.IO) {
-            client.query(RepoFileQuery(owner, name, branch, path))
+            client.query(FileQuery(owner, name, branch, path))
                 .addToken()
                 .response()
         }
@@ -227,7 +227,7 @@ class GraphQLService(
         }
 
     suspend fun getDefaultBranch(owner: String, name: String) = withContext(Dispatchers.IO) {
-        client.query(DefaultBranchQuery(owner, name))
+        client.query(RepoTreePrefetchQuery(owner, name))
             .addToken()
             .response()
     }
@@ -268,7 +268,7 @@ class GraphQLService(
         owner: String,
         name: String,
         after: String? = null,
-        count: Int? = null
+
     ) = withContext(Dispatchers.IO) {
         client
             .query(
@@ -276,7 +276,6 @@ class GraphQLService(
                     username = owner,
                     name = name,
                     cursor = after.toOptional(),
-                    total = count.toOptional()
                 )
             )
             .addToken()
@@ -309,7 +308,7 @@ class GraphQLService(
         branch: String,
         after: String? = null,
     ) = withContext(Dispatchers.IO) {
-        client.query(RepoCommitsQuery(id, branch.toOptional(), after.toOptional()))
+        client.query(CommitsQuery(id, branch.toOptional(), after.toOptional()))
             .addToken()
             .response()
     }

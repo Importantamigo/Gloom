@@ -15,7 +15,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import dev.materii.gloom.gql.type.StatusState
+import dev.materii.gloom.core.graphql.type.StatusState
 import dev.materii.gloom.shared.R
 import dev.materii.gloom.ui.theme.gloomColorScheme
 

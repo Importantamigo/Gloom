@@ -9,8 +9,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import dev.materii.gloom.gql.fragment.RawMarkdownFile
-import dev.materii.gloom.gql.fragment.RepoFile
+import dev.materii.gloom.core.graphql.fragment.MarkdownFile
+import dev.materii.gloom.core.graphql.fragment.RawMarkdownFile
 import dev.materii.gloom.shared.R
 import dev.materii.gloom.ui.component.ErrorMessage
 import dev.materii.gloom.ui.widget.markdown.Markdown
@@ -18,7 +18,7 @@ import dev.materii.gloom.ui.widget.markdown.Markdown
 @Composable
 @Suppress("ModifierMissing")
 fun MarkdownFileViewer(
-    markdownFile: RepoFile.OnMarkdownFileType,
+    markdownFile: MarkdownFile,
     rawFile: RawMarkdownFile? = null,
     showRaw: Boolean = false,
     rawHasError: Boolean = false,
@@ -45,7 +45,7 @@ fun MarkdownFileViewer(
             }
         }
 
-        else    -> {
+        else -> {
             markdownFile.contentHTML?.let {
                 Box(
                     modifier = Modifier

@@ -15,7 +15,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import dev.materii.gloom.api.REACTION_EMOJIS
-import dev.materii.gloom.gql.type.ReactionContent
+import dev.materii.gloom.core.graphql.type.ReactionContent
 import dev.materii.gloom.ui.component.bottomsheet.BottomSheet
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)

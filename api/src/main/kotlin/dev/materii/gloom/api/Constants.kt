@@ -2,7 +2,7 @@
 
 package dev.materii.gloom.api
 
-import dev.materii.gloom.gql.type.ReactionContent
+import dev.materii.gloom.core.graphql.type.ReactionContent
 import kotlin.io.encoding.Base64
 import kotlin.io.encoding.ExperimentalEncodingApi
 

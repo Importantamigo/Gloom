@@ -3,7 +3,7 @@ package dev.materii.gloom.ui.screen.list.viewmodel
 import dev.materii.gloom.api.model.ModelRepo
 import dev.materii.gloom.api.repository.GraphQLRepository
 import dev.materii.gloom.api.util.getOrNull
-import dev.materii.gloom.gql.StarredReposQuery
+import dev.materii.gloom.core.graphql.StarredReposQuery
 
 class StarredReposListViewModel(
     private val repo: GraphQLRepository,

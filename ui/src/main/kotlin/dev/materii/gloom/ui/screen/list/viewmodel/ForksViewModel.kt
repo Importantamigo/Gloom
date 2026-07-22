@@ -3,7 +3,7 @@ package dev.materii.gloom.ui.screen.list.viewmodel
 import dev.materii.gloom.api.model.ModelRepo
 import dev.materii.gloom.api.repository.GraphQLRepository
 import dev.materii.gloom.api.util.getOrNull
-import dev.materii.gloom.gql.RepoForksQuery
+import dev.materii.gloom.core.graphql.RepoForksQuery
 
 class ForksViewModel(
     private val repo: GraphQLRepository,

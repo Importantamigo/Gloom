@@ -1,46 +1,46 @@
 [versions]
 # Android
-android-sdk = "35"
+android-sdk = "37"
 android-desugar-libs = "2.1.5"
 
 # AndroidX
 androidx-browser = "1.10.0"
 androidx-core-ktx = "1.19.0"
 androidx-core-splashscreen = "1.2.0"
-androidx-lifecycle-runtime-ktx = "2.10.0"
+androidx-lifecycle-runtime-ktx = "2.11.0"
 
 # Compose
 androidx-activity-compose = "1.13.0"
-compose-bom = "2026.05.01"
-compose-multiplatform = "1.8.0"
+compose-bom = "2026.06.01"
+compose-multiplatform = "1.11.1"
 
 # KotlinX
-kotlinx-collections = "0.4.0"
+kotlinx-collections = "0.5.1"
 kotlinx-coroutines-core = "1.11.0"
-kotlinx-datetime = "0.7.0"
+kotlinx-datetime = "0.8.0"
 kotlinx-serialization = "1.11.0"
 
 # Plugins
 agp = "9.2.1"
 detekt = "1.23.8"
-kotlin = "2.3.21"
+kotlin = "2.4.10"
 
 # Misc
-aboutlibraries = "14.2.1"
-apollo = "5.0.0"
+aboutlibraries = "15.0.4"
+apollo = "5.0.1"
 apollo-adapters = "0.7.0"
-buildkonfig = "0.17.1"
-coil = "3.1.0"
-compose-pdf = "1.0.0"
-compose-rules = "0.4.16"
-compose-webview-multiplatform = "1.9.40"
-highlights = "1.0.0"
-koin = "4.2.1"
-ktor = "3.5.0"
+buildkonfig = "0.22.0"
+coil = "3.5.0"
+compose-pdf = "2.0.0"
+compose-rules = "0.6.3"
+compose-webview-multiplatform = "2.0.3"
+highlights = "1.1.0"
+koin = "4.2.2"
+ktor = "3.5.1"
 multiplatform-paging = "3.3.0-alpha02-0.5.1"
 multiplatform-settings = "1.3.0"
-voyager = "1.1.0-beta03"
-zoomable = "2.0.0"
+voyager = "2.2.21-1.10.3"
+zoomable = "2.13.0"
 
 
 [libraries]
@@ -57,6 +57,7 @@ androidx-lifecycle-runtime-ktx = { group = "androidx.lifecycle", name = "lifecyc
 apollo-adapters-datetime = { group = "com.apollographql.adapters", name = "apollo-adapters-kotlinx-datetime", version.ref = "apollo-adapters" }
 apollo-normalized-cache = { group = "com.apollographql.apollo", name = "apollo-normalized-cache", version.ref = "apollo" }
 apollo-runtime = { group = "com.apollographql.apollo", name = "apollo-runtime", version.ref = "apollo" }
+apollo-adapters-core = { group = "com.apollographql.adapters", name = "apollo-adapters-core", version.ref = "apollo-adapters" }
 
 # Coil
 coil-compose = { group = "io.coil-kt.coil3", name = "coil-compose", version.ref = "coil" }
@@ -134,7 +135,7 @@ kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", versi
 detekt = { id = "io.gitlab.arturbosch.detekt", version.ref = "detekt" }
 
 # Misc
-aboutlibraries = { id = "com.mikepenz.aboutlibraries.plugin", version.ref = "aboutlibraries"}
+aboutlibraries = { id = "com.mikepenz.aboutlibraries.plugin", version.ref = "aboutlibraries" }
 apollo = { id = "com.apollographql.apollo", version.ref = "apollo" }
 buildkonfig = { id = "com.codingfeline.buildkonfig", version.ref = "buildkonfig" }
 
@@ -148,7 +149,7 @@ gloom-library-compose = { id = "gloom.library.compose" }
 
 [bundles]
 
-apollo = ["apollo-runtime", "apollo-normalized-cache", "apollo-adapters-datetime"]
+apollo = ["apollo-runtime", "apollo-normalized-cache", "apollo-adapters-core"]
 kotlinx = ["kotlinx-coroutines-core", "kotlinx-datetime", "kotlinx-serialization-json", "kotlinx-collections-immutable"]
 ktor = ["ktor-serialization-kotlinx-json", "ktor-client-logging", "ktor-client-core", "ktor-client-content-negotiation", "ktor-client-cio"]
 voyager = ["voyager-tab-navigator", "voyager-koin", "voyager-navigator", "voyager-transitions", "voyager-screenmodel"]

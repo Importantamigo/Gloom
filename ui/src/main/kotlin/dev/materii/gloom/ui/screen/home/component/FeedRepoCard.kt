@@ -18,7 +18,7 @@ import androidx.compose.ui.unit.dp
 import cafe.adriel.voyager.navigator.LocalNavigator
 import cafe.adriel.voyager.navigator.currentOrThrow
 import coil3.compose.AsyncImage
-import dev.materii.gloom.gql.fragment.FeedRepository
+import dev.materii.gloom.core.graphql.fragment.FeedRepository
 import dev.materii.gloom.shared.R
 import dev.materii.gloom.ui.component.LabeledIcon
 import dev.materii.gloom.ui.screen.repo.RepoScreen
