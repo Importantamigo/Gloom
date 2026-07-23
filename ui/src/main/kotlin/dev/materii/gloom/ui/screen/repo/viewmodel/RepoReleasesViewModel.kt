@@ -2,8 +2,8 @@ package dev.materii.gloom.ui.screen.repo.viewmodel
 
 import dev.materii.gloom.api.repository.GraphQLRepository
 import dev.materii.gloom.api.util.getOrNull
-import dev.materii.gloom.core.graphql.RepoReleasesQuery
-import dev.materii.gloom.core.graphql.fragment.ReleaseItem
+import dev.materii.gloom.gql.RepoReleasesQuery
+import dev.materii.gloom.gql.fragment.ReleaseItem
 import dev.materii.gloom.ui.screen.list.viewmodel.BaseListViewModel
 
 class RepoReleasesViewModel(

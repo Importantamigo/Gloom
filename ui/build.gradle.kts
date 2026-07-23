@@ -3,15 +3,14 @@ plugins {
     alias(libs.plugins.compose)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.aboutlibraries)
-
 }
 
 android {
     namespace = "dev.materii.gloom.ui"
 
     defaultConfig {
-        compileSdk = 37
-        minSdk = 23
+        compileSdk = 35
+        minSdk = 21
     }
 
     buildFeatures {
@@ -30,7 +29,7 @@ kotlin {
 dependencies {
     implementation(project(":shared"))
     implementation(project(":api"))
-    implementation(project(":core:icons"))
+
     implementation(libs.bundles.kotlinx)
     implementation(libs.bundles.voyager)
 

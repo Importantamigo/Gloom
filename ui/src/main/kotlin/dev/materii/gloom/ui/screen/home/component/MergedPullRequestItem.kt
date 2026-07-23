@@ -1,6 +1,7 @@
 package dev.materii.gloom.ui.screen.home.component
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.material.icons.Icons
 import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
@@ -19,14 +20,13 @@ import androidx.compose.ui.unit.dp
 import cafe.adriel.voyager.navigator.LocalNavigator
 import cafe.adriel.voyager.navigator.currentOrThrow
 import dev.materii.gloom.api.dto.user.User
-import dev.materii.gloom.core.graphql.fragment.FeedPullRequest
-import dev.materii.gloom.core.graphql.fragment.MergedPullRequestFeedItem
-import dev.materii.gloom.core.graphql.type.ReactionContent
-import dev.materii.gloom.core.icons.GloomIcons
-import dev.materii.gloom.core.icons.custom.MergedPullRequest
+import dev.materii.gloom.gql.fragment.MergedPullRequestFeedItemFragment
+import dev.materii.gloom.gql.type.ReactionContent
 import dev.materii.gloom.shared.R
 import dev.materii.gloom.ui.component.Label
 import dev.materii.gloom.ui.component.ThinDivider
+import dev.materii.gloom.ui.icon.Custom
+import dev.materii.gloom.ui.icon.custom.MergedPullRequest
 import dev.materii.gloom.ui.screen.profile.ProfileScreen
 import dev.materii.gloom.ui.theme.gloomColorScheme
 import dev.materii.gloom.ui.util.NavigationUtil.navigate
@@ -38,13 +38,13 @@ import kotlinx.collections.immutable.toImmutableList
 
 @Composable
 fun MergedPullRequestItem(
-    item: MergedPullRequestFeedItem,
+    item: MergedPullRequestFeedItemFragment,
     onReactionClick: (ReactionContent, Boolean) -> Unit,
     modifier: Modifier = Modifier
 ) {
     val navigator = LocalNavigator.currentOrThrow
-    val actor = item.actor.feedActor
-    val pullRequest = item.pullRequest.feedPullRequest
+    val actor = item.actor.actorFragment
+    val pullRequest = item.pullRequest
     val baseRepo = pullRequest.baseRepository
 
     Column(
@@ -56,7 +56,7 @@ fun MergedPullRequestItem(
         FeedActor(
             iconUrl = actor.avatarUrl,
             iconDescription = stringResource(R.string.noun_users_avatar, actor.login),
-            badgeIcon = GloomIcons.MergedPullRequest,
+            badgeIcon = Icons.Custom.MergedPullRequest,
             badgeIconDescription = stringResource(R.string.cd_forked_repo),
             onIconClick = { navigator.navigate(ProfileScreen(actor.login)) },
             text = annotatingStringResource(
@@ -69,7 +69,7 @@ fun MergedPullRequestItem(
                     "name" -> SpanStyle(color = MaterialTheme.colorScheme.onSurface)
 
                     "text" -> SpanStyle(color = MaterialTheme.colorScheme.onSurface.copy(0.7f))
-                    else -> null
+                    else   -> null
                 }
             },
             createdAt = item.createdAt
@@ -81,7 +81,7 @@ fun MergedPullRequestItem(
 
 @Composable
 fun PullRequestCard(
-    pullRequest: FeedPullRequest,
+    pullRequest: MergedPullRequestFeedItemFragment.PullRequest,
     onReactionClick: (ReactionContent, Boolean) -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -124,7 +124,7 @@ fun PullRequestCard(
             ) {
                 Label(
                     text = stringResource(R.string.label_pr_merged),
-                    icon = GloomIcons.MergedPullRequest,
+                    icon = Icons.Custom.MergedPullRequest,
                     borderColor = Color.Transparent,
                     fillColor = MaterialTheme.gloomColorScheme.statusPurple,
                     textColor = Color.White

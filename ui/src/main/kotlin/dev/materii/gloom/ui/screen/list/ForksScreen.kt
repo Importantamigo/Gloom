@@ -4,7 +4,7 @@ import androidx.compose.runtime.Composable
 import cafe.adriel.voyager.core.screen.ScreenKey
 import cafe.adriel.voyager.koin.koinScreenModel
 import dev.materii.gloom.api.model.ModelRepo
-import dev.materii.gloom.core.graphql.RepoForksQuery
+import dev.materii.gloom.gql.RepoForksQuery
 import dev.materii.gloom.shared.R
 import dev.materii.gloom.ui.screen.list.base.BaseListScreen
 import dev.materii.gloom.ui.screen.list.viewmodel.ForksViewModel

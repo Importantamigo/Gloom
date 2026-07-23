@@ -25,7 +25,7 @@ class DirectoryListingScreen(
     private val owner: String,
     private val name: String,
     private val branchAndPath: String
-) : Screen {
+): Screen {
 
     override val key = "$owner/$name{$branchAndPath}-${uuid4()}"
 

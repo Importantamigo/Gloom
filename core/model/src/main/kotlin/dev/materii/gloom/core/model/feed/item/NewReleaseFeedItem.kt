@@ -2,6 +2,7 @@ package dev.materii.gloom.core.model.feed.item
 
 import dev.materii.gloom.core.model.feed.entity.FeedActor
 import dev.materii.gloom.core.model.feed.entity.FeedRelease
+import kotlinx.datetime.Instant
 import dev.materii.gloom.core.graphql.fragment.NewReleaseFeedItem as NewReleaseFeedItemFragment
 
 /**
@@ -13,7 +14,7 @@ import dev.materii.gloom.core.graphql.fragment.NewReleaseFeedItem as NewReleaseF
  */
 data class NewReleaseFeedItem(
     override val actor: FeedActor,
-    override val createdAt: kotlin.time.Instant,
+    override val createdAt: Instant,
     val release: FeedRelease
 ): FeedItem {
 

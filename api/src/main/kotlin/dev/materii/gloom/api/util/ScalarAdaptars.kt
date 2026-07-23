@@ -1,4 +1,4 @@
-package dev.materii.gloom.core.graphql.util
+package dev.materii.gloom.api.util
 
 import com.apollographql.apollo.api.Adapter
 import com.apollographql.apollo.api.CustomScalarAdapters
@@ -6,9 +6,8 @@ import com.apollographql.apollo.api.StringAdapter
 import com.apollographql.apollo.api.json.JsonReader
 import com.apollographql.apollo.api.json.JsonWriter
 import kotlinx.datetime.*
-import kotlin.time.Instant
 
-val DateAdapter = object : Adapter<Instant> {
+val DateAdapter = object: Adapter<Instant> {
 
     override fun fromJson(reader: JsonReader, customScalarAdapters: CustomScalarAdapters): Instant {
         val dateString = StringAdapter.fromJson(reader, customScalarAdapters)
@@ -31,7 +30,7 @@ val DateAdapter = object : Adapter<Instant> {
         StringAdapter.toJson(
             writer,
             customScalarAdapters,
-            "${ldt.year}-${ldt.month.number}-${ldt.day}"
+            "${ldt.year}-${ldt.monthNumber}-${ldt.dayOfMonth}"
         )
     }
 

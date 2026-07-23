@@ -95,11 +95,11 @@ class HomeScreen: Tab {
                         val item = items[index]
                         item?.let { feedItem ->
                             when {
-                                feedItem.createdRepoFeedItem != null -> {
-                                    val starredItem = feedItem.createdRepoFeedItem!!
+                                feedItem.createdRepoItemFragment != null -> {
+                                    val starredItem = feedItem.createdRepoItemFragment!!
                                     val starData = viewModel.starredRepos[starredItem.repository.feedRepository.id]
 
-                                    createdRepoFeedItem(
+                                    CreatedRepoItem(
                                         item = starredItem,
                                         starData = starData,
                                         onStarClick = viewModel::starRepo,
@@ -107,24 +107,24 @@ class HomeScreen: Tab {
                                     )
                                 }
 
-                                feedItem.newReleaseFeedItem != null -> NewReleaseItem(item = feedItem.newReleaseFeedItem!!)
+                                feedItem.newReleaseItemFragment != null -> NewReleaseItem(item = feedItem.newReleaseItemFragment!!)
 
-                                feedItem.followedUserFeedItem != null -> {
+                                feedItem.followedUserFeedItemFragment != null -> {
                                     val id =
-                                        feedItem.followedUserFeedItem!!.followee.feedUser?.id
-                                            ?: feedItem.followedUserFeedItem!!.followee.feedOrg?.id!!
+                                        feedItem.followedUserFeedItemFragment!!.followee.feedUser?.id
+                                            ?: feedItem.followedUserFeedItemFragment!!.followee.feedOrg?.id!!
                                     val followData = viewModel.followedUsers[id]
 
                                     FollowedUserItem(
-                                        item = feedItem.followedUserFeedItem!!,
+                                        item = feedItem.followedUserFeedItemFragment!!,
                                         followData = followData,
                                         onFollowClick = viewModel::followUser,
                                         onUnfollowClick = viewModel::unfollowUser
                                     )
                                 }
 
-                                feedItem.starredRepoFeedItem != null -> {
-                                    val starredItem = feedItem.starredRepoFeedItem!!
+                                feedItem.starredFeedItemFragment != null -> {
+                                    val starredItem = feedItem.starredFeedItemFragment!!
                                     val starData = viewModel.starredRepos[starredItem.repository.feedRepository.id]
 
                                     StarredRepoItem(
@@ -135,8 +135,8 @@ class HomeScreen: Tab {
                                     )
                                 }
 
-                                feedItem.recommendedRepositoryFeedItem != null -> {
-                                    val recommendedRepoItem = feedItem.recommendedRepositoryFeedItem!!
+                                feedItem.recommendedRepositoryFeedItemFragment != null -> {
+                                    val recommendedRepoItem = feedItem.recommendedRepositoryFeedItemFragment!!
                                     val starData = viewModel.starredRepos[recommendedRepoItem.repository.feedRepository.id]
 
                                     RecommendedRepoItem(
@@ -147,8 +147,8 @@ class HomeScreen: Tab {
                                     )
                                 }
 
-                                feedItem.forkedRepositoryFeedItem != null -> {
-                                    val forkedItem = feedItem.forkedRepositoryFeedItem!!
+                                feedItem.forkedRepositoryFeedItemFragment != null -> {
+                                    val forkedItem = feedItem.forkedRepositoryFeedItemFragment!!
                                     val starData = viewModel.starredRepos[forkedItem.repository.feedRepository.id]
 
                                     ForkedRepoItem(
@@ -159,29 +159,25 @@ class HomeScreen: Tab {
                                     )
                                 }
 
-                                feedItem.followRecommendationFeedItem != null -> {
+                                feedItem.followRecommendationFeedItemFragment != null -> {
                                     val id =
-                                        feedItem.followRecommendationFeedItem!!.followee.feedUser?.id
-                                            ?: feedItem.followRecommendationFeedItem!!.followee.feedOrg?.id!!
+                                        feedItem.followRecommendationFeedItemFragment!!.followee.feedUser?.id
+                                            ?: feedItem.followRecommendationFeedItemFragment!!.followee.feedOrg?.id!!
                                     val followData = viewModel.followedUsers[id]
 
                                     RecommendedFollowUserItem(
-                                        item = feedItem.followRecommendationFeedItem!!,
+                                        item = feedItem.followRecommendationFeedItemFragment!!,
                                         followData = followData,
                                         onFollowClick = viewModel::followUser,
                                         onUnfollowClick = viewModel::unfollowUser
                                     )
                                 }
 
-                                feedItem.mergedPullRequestFeedItem != null -> {
+                                feedItem.mergedPullRequestFeedItemFragment != null -> {
                                     MergedPullRequestItem(
-                                        item = feedItem.mergedPullRequestFeedItem!!,
+                                        item = feedItem.mergedPullRequestFeedItemFragment!!,
                                         onReactionClick = { reaction, unreact ->
-                                            viewModel.react(
-                                                feedItem.mergedPullRequestFeedItem!!.pullRequest.feedPullRequest.id,
-                                                reaction,
-                                                unreact
-                                            )
+                                            viewModel.react(feedItem.mergedPullRequestFeedItemFragment!!.pullRequest.id, reaction, unreact)
                                         }
                                     )
                                 }

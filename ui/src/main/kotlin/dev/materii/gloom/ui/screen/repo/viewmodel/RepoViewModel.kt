@@ -8,7 +8,7 @@ import cafe.adriel.voyager.core.model.ScreenModel
 import cafe.adriel.voyager.core.model.screenModelScope
 import dev.materii.gloom.api.repository.GraphQLRepository
 import dev.materii.gloom.api.util.fold
-import dev.materii.gloom.core.graphql.fragment.RepoOverview
+import dev.materii.gloom.gql.fragment.RepoOverview
 import dev.materii.gloom.ui.screen.repo.tab.*
 import kotlinx.coroutines.launch
 

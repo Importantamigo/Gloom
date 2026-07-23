@@ -4,6 +4,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material.icons.Icons
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.derivedStateOf
@@ -18,19 +19,19 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import cafe.adriel.voyager.core.screen.Screen
 import cafe.adriel.voyager.koin.koinScreenModel
-import dev.materii.gloom.core.icons.social.GitHub
-import dev.materii.gloom.core.icons.social.SocialIcons
 import dev.materii.gloom.domain.manager.Account
 import dev.materii.gloom.shared.R
 import dev.materii.gloom.ui.component.DividerWithLabel
 import dev.materii.gloom.ui.component.LoadingButton
+import dev.materii.gloom.ui.icon.Social
+import dev.materii.gloom.ui.icon.social.GitHub
 import dev.materii.gloom.ui.screen.auth.viewmodel.LandingViewModel
 import dev.materii.gloom.ui.screen.settings.component.account.AccountItem
 import dev.materii.gloom.util.toImmutableList
 
 class LandingScreen(
     private val showAccountCard: Boolean = true
-) : Screen {
+): Screen {
 
     @Composable
     override fun Content() = Screen()
@@ -114,7 +115,7 @@ class LandingScreen(
                     }
                 ) {
                     Icon(
-                        imageVector = SocialIcons.GitHub,
+                        imageVector = Icons.Social.GitHub,
                         contentDescription = null
                     )
                     Text(stringResource(R.string.action_github_sign_in))

@@ -18,8 +18,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
 import dev.materii.gloom.api.REACTION_EMOJIS
-import dev.materii.gloom.core.graphql.fragment.Reaction
-import dev.materii.gloom.core.graphql.type.ReactionContent
+import dev.materii.gloom.gql.fragment.Reaction
+import dev.materii.gloom.gql.type.ReactionContent
 import kotlinx.collections.immutable.ImmutableList
 
 @Composable

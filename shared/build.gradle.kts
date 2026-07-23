@@ -10,8 +10,8 @@ android {
     namespace = "dev.materii.gloom.shared"
 
     defaultConfig {
-        compileSdk = 37
-        minSdk = 23
+        compileSdk = 35
+        minSdk = 21
     }
 
     buildFeatures {

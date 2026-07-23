@@ -3,7 +3,7 @@ package dev.materii.gloom.ui.screen.repo.viewmodel
 import dev.materii.gloom.api.model.ModelUser
 import dev.materii.gloom.api.repository.GraphQLRepository
 import dev.materii.gloom.api.util.getOrNull
-import dev.materii.gloom.core.graphql.RepoContributorsQuery
+import dev.materii.gloom.gql.RepoContributorsQuery
 import dev.materii.gloom.ui.screen.list.viewmodel.BaseListViewModel
 
 class RepoContributorsViewModel(

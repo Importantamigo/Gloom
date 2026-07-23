@@ -17,7 +17,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import dev.materii.gloom.core.graphql.fragment.RepoLicense
+import dev.materii.gloom.gql.fragment.RepoLicense
 import dev.materii.gloom.shared.R
 import dev.materii.gloom.ui.theme.gloomColorScheme
 import kotlinx.collections.immutable.ImmutableList

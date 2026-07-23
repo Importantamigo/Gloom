@@ -16,7 +16,7 @@ import androidx.compose.ui.unit.dp
 import cafe.adriel.voyager.navigator.LocalNavigator
 import cafe.adriel.voyager.navigator.currentOrThrow
 import dev.materii.gloom.api.dto.user.User
-import dev.materii.gloom.core.graphql.fragment.ReleaseDetails
+import dev.materii.gloom.gql.fragment.ReleaseDetails
 import dev.materii.gloom.shared.R
 import dev.materii.gloom.ui.component.Avatar
 import dev.materii.gloom.ui.component.Label

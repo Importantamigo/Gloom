@@ -9,10 +9,10 @@ import cafe.adriel.voyager.core.model.screenModelScope
 import dev.materii.gloom.api.repository.GraphQLRepository
 import dev.materii.gloom.api.util.fold
 import dev.materii.gloom.api.util.ifSuccessful
-import dev.materii.gloom.core.graphql.fragment.TrendingRepository
-import dev.materii.gloom.core.graphql.type.TrendingPeriod
 import dev.materii.gloom.domain.manager.PreferenceManager
 import dev.materii.gloom.domain.manager.enums.TrendingPeriodPreference
+import dev.materii.gloom.gql.fragment.TrendingRepository
+import dev.materii.gloom.gql.type.TrendingPeriod
 import kotlinx.coroutines.launch
 
 class ExploreViewModel(

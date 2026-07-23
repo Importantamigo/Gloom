@@ -19,7 +19,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import dev.materii.gloom.core.graphql.type.StatusState
+import dev.materii.gloom.gql.type.StatusState
 
 @Composable
 fun Label(

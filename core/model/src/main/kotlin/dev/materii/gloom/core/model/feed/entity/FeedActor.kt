@@ -1,6 +1,6 @@
 package dev.materii.gloom.core.model.feed.entity
 
-import dev.materii.gloom.core.graphql.fragment.FeedActor as Feedactor
+import dev.materii.gloom.core.graphql.fragment.FeedActor as FeedActorFragment
 
 /**
  * An entity that can do an action.
@@ -17,7 +17,7 @@ data class FeedActor(
 
     companion object {
 
-        fun fromFragment(fragment: Feedactor) = with(fragment) {
+        fun fromFragment(fragment: FeedActorFragment) = with(fragment) {
             FeedActor(login = login, avatarUrl = avatarUrl, isOrg = false)
         }
 

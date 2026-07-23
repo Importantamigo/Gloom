@@ -1,11 +1,11 @@
 package dev.materii.gloom.util
 
 import dev.materii.gloom.shared.R
+import kotlinx.datetime.Instant
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 import kotlin.math.roundToInt
-import kotlin.time.Instant
 
 object TimeUtils {
 

@@ -13,7 +13,7 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.unit.dp
 import cafe.adriel.voyager.navigator.LocalNavigator
 import cafe.adriel.voyager.navigator.currentOrThrow
-import dev.materii.gloom.core.graphql.fragment.ForkedRepositoryFeedItemFragment
+import dev.materii.gloom.gql.fragment.ForkedRepositoryFeedItemFragment
 import dev.materii.gloom.shared.R
 import dev.materii.gloom.ui.icon.Custom
 import dev.materii.gloom.ui.icon.custom.Fork
@@ -30,7 +30,7 @@ fun ForkedRepoItem(
     onUnstarClick: (String) -> Unit = {},
 ) {
     val navigator = LocalNavigator.currentOrThrow
-    val actor = item.actor.feedActor
+    val actor = item.actor.actorFragment
     val repo = item.repository.feedRepository
 
     Column(

@@ -2,10 +2,10 @@ package dev.materii.gloom.api.model
 
 import dev.materii.gloom.api.dto.repo.Repository
 import dev.materii.gloom.api.dto.user.User
-import dev.materii.gloom.core.graphql.RepoForksQuery
-import dev.materii.gloom.core.graphql.RepoListQuery
-import dev.materii.gloom.core.graphql.StarredReposQuery
-import dev.materii.gloom.core.graphql.fragment.PinnedRepo
+import dev.materii.gloom.gql.RepoForksQuery
+import dev.materii.gloom.gql.RepoListQuery
+import dev.materii.gloom.gql.StarredReposQuery
+import dev.materii.gloom.gql.fragment.PinnedRepo
 import kotlinx.datetime.LocalDateTime
 
 data class ModelRepo(
@@ -42,7 +42,7 @@ data class ModelRepo(
     val topics: List<String>? = null,
     val visibility: Repository.Visibility? = null,
     val defaultBranch: String? = null
-) : Pinnable {
+): Pinnable {
 
     companion object {
 
@@ -84,7 +84,7 @@ data class ModelRepo(
             )
         }
 
-        fun fromRepoListQuery(rlq: RepoListQuery.Node) = with(rlq.repoListRepo) {
+        fun fromRepoListQuery(rlq: RepoListQuery.Node) = with(rlq.repoListRepoFragment) {
             val lang = languages?.nodes?.firstOrNull()
             val modelLang = if (lang != null) {
                 ModelLanguage(lang.language.name, lang.language.color)
@@ -94,13 +94,13 @@ data class ModelRepo(
                 name = name,
                 description = description,
                 fork = isFork,
-                parent = parent?.let { ModelRepo(fullName = it.nameWithOwner) },
+                parent = if (parent != null) ModelRepo(fullName = parent.nameWithOwner) else null,
                 language = modelLang,
                 stars = stargazerCount
             )
         }
 
-        fun fromStarredReposQuery(srq: StarredReposQuery.Node) = with(srq.repoListRepo) {
+        fun fromStarredReposQuery(srq: StarredReposQuery.Node) = with(srq.repoListRepoFragment) {
             val lang = languages?.nodes?.firstOrNull()
             val modelLang = if (lang != null)
                 ModelLanguage(lang.language.name, lang.language.color)
@@ -111,7 +111,7 @@ data class ModelRepo(
                 name = name,
                 description = description,
                 fork = isFork,
-                parent = parent?.let { ModelRepo(fullName = it.nameWithOwner) },
+                parent = if (parent != null) ModelRepo(fullName = parent.nameWithOwner) else null,
                 language = modelLang,
                 stars = stargazerCount,
                 owner = ModelUser(
@@ -122,7 +122,7 @@ data class ModelRepo(
             )
         }
 
-        fun fromRepoForksQuery(rfq: RepoForksQuery.Node) = with(rfq.repoListRepo) {
+        fun fromRepoForksQuery(rfq: RepoForksQuery.Node) = with(rfq.repoListRepoFragment) {
             val lang = languages?.nodes?.firstOrNull()
             val modelLang = if (lang != null)
                 ModelLanguage(lang.language.name, lang.language.color)
@@ -134,10 +134,10 @@ data class ModelRepo(
                 description = description,
                 owner = ModelUser(
                     username = owner.login,
-                    avatar = owner.avatarUrl,
+                    avatar = owner.avatarUrl.toString(),
                     type = if (owner.__typename == "User") User.Type.USER else User.Type.ORG
                 ),
-                parent = parent?.let { ModelRepo(fullName = it.nameWithOwner) },
+                parent = if (parent != null) ModelRepo(fullName = parent.nameWithOwner) else null,
                 language = modelLang,
                 stars = stargazerCount
             )
@@ -156,12 +156,12 @@ data class ModelRepo(
                 name = name,
                 description = description,
                 fork = isFork,
-                parent = parent?.let { ModelRepo(fullName = it.nameWithOwner) },
+                parent = if (parent != null) ModelRepo(fullName = parent.nameWithOwner) else null,
                 language = modelLang,
                 stars = stargazerCount,
                 owner = ModelUser(
                     username = owner.login,
-                    avatar = owner.avatarUrl,
+                    avatar = owner.avatarUrl.toString(),
                     type = if (owner.__typename == "User") User.Type.USER else User.Type.ORG
                 )
             )

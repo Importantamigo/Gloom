@@ -7,7 +7,7 @@ import cafe.adriel.voyager.core.model.ScreenModel
 import cafe.adriel.voyager.core.model.screenModelScope
 import dev.materii.gloom.api.repository.GraphQLRepository
 import dev.materii.gloom.api.util.ifSuccessful
-import dev.materii.gloom.core.graphql.fragment.RepoLicense
+import dev.materii.gloom.gql.fragment.RepoLicense
 import kotlinx.coroutines.launch
 
 class LicenseViewModel(

@@ -26,7 +26,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import cafe.adriel.voyager.navigator.LocalNavigator
 import cafe.adriel.voyager.navigator.currentOrThrow
-import dev.materii.gloom.core.graphql.fragment.NewReleaseFeedItem
+import dev.materii.gloom.gql.fragment.NewReleaseItemFragment
 import dev.materii.gloom.shared.R
 import dev.materii.gloom.ui.component.ThinDivider
 import dev.materii.gloom.ui.icon.Custom
@@ -42,14 +42,14 @@ import dev.materii.gloom.util.ifNullOrBlank
 @Composable
 @Suppress("UNUSED_PARAMETER")
 fun NewReleaseItem(
-    item: NewReleaseFeedItem,
+    item: NewReleaseItemFragment,
     modifier: Modifier = Modifier,
     starData: Pair<Boolean, Int>? = null,
     onVisitClick: (String) -> Unit = {},
     onClickCard: () -> Unit = {}
 ) {
     val navigator = LocalNavigator.currentOrThrow
-    val actor = item.actor.feedActor
+    val actor = item.actor.actorFragment
     val release = item.release
 
     Column(
@@ -80,11 +80,10 @@ fun NewReleaseItem(
 
 @Composable
 fun ReleaseCard(
-    release: NewReleaseFeedItem.Release,
+    release: NewReleaseItemFragment.Release,
     modifier: Modifier = Modifier
 ) {
-    val feedRelease = release.feedRelease
-    val repo = feedRelease.repository.feedRepository
+    val repo = release.repository.feedRepository
     val nav = LocalNavigator.currentOrThrow
 
     ElevatedCard(

@@ -8,9 +8,9 @@ import cafe.adriel.voyager.core.model.ScreenModel
 import cafe.adriel.voyager.core.model.screenModelScope
 import dev.materii.gloom.api.repository.GraphQLRepository
 import dev.materii.gloom.api.util.fold
-import dev.materii.gloom.core.graphql.fragment.File
-import dev.materii.gloom.core.graphql.fragment.RawMarkdownFile
 import dev.materii.gloom.domain.manager.AuthManager
+import dev.materii.gloom.gql.fragment.RawMarkdownFile
+import dev.materii.gloom.gql.fragment.RepoFile
 import kotlinx.coroutines.launch
 
 @Stable
@@ -23,7 +23,7 @@ class FileViewerViewModel(
     @Stable
     data class Input(val owner: String, val name: String, val branch: String, val path: String)
 
-    var file by mutableStateOf<File?>(null)
+    var file by mutableStateOf<RepoFile?>(null)
     var rawMarkdown by mutableStateOf<RawMarkdownFile?>(null)
 
     var isLoading by mutableStateOf(false)
@@ -35,14 +35,14 @@ class FileViewerViewModel(
     var selectedSnippet: String = ""
 
     init {
-        getfile()
+        getRepoFile()
     }
 
-    private fun getfile() {
+    private fun getRepoFile() {
         with(input) {
             isLoading = true
             screenModelScope.launch {
-                gqlRepo.getfile(owner, name, branch, path).fold(
+                gqlRepo.getRepoFile(owner, name, branch, path).fold(
                     onSuccess = {
                         file = it
                         fileHasError = false
@@ -71,7 +71,7 @@ class FileViewerViewModel(
     }
 
     fun refresh() {
-        if (showRawMarkdown) getRawMarkdown() else getfile()
+        if (showRawMarkdown) getRawMarkdown() else getRepoFile()
     }
 
     fun toggleMarkdown() {

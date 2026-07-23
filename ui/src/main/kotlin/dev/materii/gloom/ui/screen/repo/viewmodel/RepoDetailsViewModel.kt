@@ -8,7 +8,7 @@ import cafe.adriel.voyager.core.model.screenModelScope
 import dev.materii.gloom.api.repository.GraphQLRepository
 import dev.materii.gloom.api.util.fold
 import dev.materii.gloom.api.util.ifUnsuccessful
-import dev.materii.gloom.core.graphql.fragment.RepoDetails
+import dev.materii.gloom.gql.fragment.RepoDetails
 import kotlinx.coroutines.launch
 
 class RepoDetailsViewModel(
