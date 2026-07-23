@@ -1,5 +1,6 @@
 plugins {
     alias(libs.plugins.gloom.library)
+    alias(libs.plugins.kotlin.serialization)
 }
 
 android {
@@ -11,4 +12,5 @@ dependencies {
     api(projects.core.model)
     implementation(projects.core.graphql)
     implementation(libs.koin.core)
+    implementation(libs.kotlinx.serialization.json)
 }

@@ -14,6 +14,7 @@ android {
 dependencies {
     api(projects.core.commonApi)
     api(libs.bundles.apollo)
+    implementation(libs.firebase.crashlytics.buildtools)
     implementation(libs.koin.core)
     implementation(libs.kotlinx.datetime)
 }
