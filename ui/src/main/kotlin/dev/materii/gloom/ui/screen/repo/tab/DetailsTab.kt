@@ -27,13 +27,13 @@ import cafe.adriel.voyager.navigator.currentOrThrow
 import cafe.adriel.voyager.navigator.tab.Tab
 import cafe.adriel.voyager.navigator.tab.TabOptions
 import com.benasher44.uuid.uuid4
+import dev.materii.gloom.core.icons.GloomIcons
+import dev.materii.gloom.core.icons.custom.Balance
+import dev.materii.gloom.core.icons.custom.Fork
 import dev.materii.gloom.shared.R
 import dev.materii.gloom.ui.component.LargeSegmentedButton
 import dev.materii.gloom.ui.component.LargeSegmentedButtonRow
 import dev.materii.gloom.ui.component.ThinDivider
-import dev.materii.gloom.ui.icon.Custom
-import dev.materii.gloom.ui.icon.custom.Balance
-import dev.materii.gloom.ui.icon.custom.Fork
 import dev.materii.gloom.ui.screen.list.ForksScreen
 import dev.materii.gloom.ui.screen.repo.ContributorsScreen
 import dev.materii.gloom.ui.screen.repo.LicenseScreen
@@ -46,10 +46,11 @@ import dev.materii.gloom.ui.widget.markdown.Markdown
 import dev.materii.gloom.util.NumberFormatter
 import org.koin.core.parameter.parametersOf
 
+
 class DetailsTab(
     private val owner: String,
     private val name: String
-): Tab {
+) : Tab {
 
     override val key = "$owner/$name-${uuid4()}"
     override val options: TabOptions
@@ -113,7 +114,7 @@ class DetailsTab(
                                     LocalContentColor provides LocalContentColor.current.copy(alpha = 0.5f)
                                 ) {
                                     Icon(
-                                        imageVector = Icons.Custom.Fork,
+                                        imageVector = GloomIcons.Fork,
                                         contentDescription = null,
                                         modifier = Modifier.size(14.dp)
                                     )
@@ -150,14 +151,14 @@ class DetailsTab(
 
                             repoDetails.licenseInfo?.let {
                                 LargeSegmentedButton(
-                                    icon = Icons.Custom.Balance,
+                                    icon = GloomIcons.Balance,
                                     text = it.nickname ?: it.key.uppercase(),
                                     onClick = { nav.navigate(LicenseScreen(owner, name)) }
                                 )
                             }
 
                             LargeSegmentedButton(
-                                icon = Icons.Custom.Fork,
+                                icon = GloomIcons.Fork,
                                 text = pluralStringResource(
                                     id = R.plurals.forks,
                                     count = repoDetails.forkCount,
