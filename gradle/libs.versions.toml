@@ -5,43 +5,43 @@ android-desugar-libs = "2.1.5"
 
 # AndroidX
 androidx-browser = "1.10.0"
-androidx-core-ktx = "1.19.0"
+androidx-core-ktx = "1.19.1"
 androidx-core-splashscreen = "1.2.0"
-androidx-lifecycle-runtime-ktx = "2.11.0"
+androidx-lifecycle-runtime-ktx = "2.11.1"
 
 # Compose
 androidx-activity-compose = "1.13.0"
-compose-bom = "2026.06.01"
-compose-multiplatform = "1.11.1"
+compose-bom = "2026.12.00"
+compose-multiplatform = "1.13.0"
 
 # KotlinX
-kotlinx-collections = "0.4.0"
+kotlinx-collections = "0.5.2"
 kotlinx-coroutines-core = "1.11.0"
 kotlinx-datetime = "0.8.0"
-kotlinx-serialization = "1.11.0"
+kotlinx-serialization = "1.13.0"
 
 # Plugins
-agp = "9.2.1"
+agp = "9.5.3"
 detekt = "1.23.8"
-kotlin = "2.4.10"
+kotlin = "2.5.0"
 
 # Misc
-aboutlibraries = "15.0.4"
-apollo = "5.0.0"
-apollo-adapters = "0.7.0"
-buildkonfig = "0.22.0"
-coil = "3.5.0"
+aboutlibraries = "15.3.0"
+apollo = "5.2.0"
+apollo-adapters = "0.8.0"
+buildkonfig = "0.24.1"
+coil = "3.7.0"
 compose-pdf = "2.0.0"
-compose-rules = "0.6.3"
+compose-rules = "0.7.0"
 compose-webview-multiplatform = "2.0.3"
-highlights = "1.1.0"
+highlights = "1.2.0"
 koin = "4.2.2"
-ktor = "3.5.1"
+ktor = "3.6.2"
 multiplatform-paging = "3.3.0-alpha02-0.5.1"
 multiplatform-settings = "1.3.0"
 voyager = "2.2.21-1.10.3"
-zoomable = "2.13.0"
-firebase-crashlytics-buildtools = "3.0.7"
+zoomable = "2.17.0"
+firebase-crashlytics-buildtools = "3.0.8"
 
 
 [libraries]
